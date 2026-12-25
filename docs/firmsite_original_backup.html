@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FirmSite | Lunar Landing Analysis</title>
+<style>
+:root{--bg:#08111f;--panel:#101e30;--panel2:#15263b;--line:#263b55;--text:#edf4ff;--muted:#9db0c8;--cyan:#66d9e8;--green:#35c98a;--yellow:#f2bd54;--red:#f07878}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#1c3855 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,Arial}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 5%;border-bottom:1px solid #20344b;background:#091522dd;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font-weight:800;letter-spacing:.16em}.brand span{color:var(--cyan)}.nav{display:flex;gap:22px;color:var(--muted);font-size:13px}.status{border:1px solid #285e57;color:#7de0b8;border-radius:99px;padding:5px 11px;font-size:11px}
+main{max-width:1400px;margin:auto;padding:32px 5% 60px}.hero{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:26px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.2em;font-weight:700}.hero h1{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:9px 0}.hero p{color:var(--muted);max-width:680px;margin:0}.hero-note{color:var(--muted);font-size:12px;text-align:right;max-width:190px}
+.layout{display:grid;grid-template-columns:310px minmax(0,1fr);gap:18px}.panel{background:linear-gradient(145deg,#122238,#0d1a2a);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 12px 35px #0002}.panel h2{font-size:16px;margin:0 0 4px}.sub{color:var(--muted);font-size:12px;margin:0 0 18px}.field{margin:17px 0}.field label{display:flex;justify-content:space-between;color:#c8d6e8;font-size:13px;margin-bottom:8px}.field output{color:var(--cyan);font-weight:700}input[type=range]{width:100%;accent-color:var(--cyan)}select{width:100%;background:#0a1726;border:1px solid var(--line);color:var(--text);padding:11px;border-radius:9px}.btn{width:100%;border:0;border-radius:10px;background:linear-gradient(90deg,#1e9eaa,#367fd0);color:white;font-weight:750;padding:13px;cursor:pointer;margin-top:8px}.hint{font-size:11px;color:var(--muted);margin-top:12px}
+.content{display:grid;gap:18px}
+.moon-explorer{display:grid;grid-template-columns:minmax(230px,.85fr) 1.15fr;gap:18px;align-items:center}
+.moon-wrap{min-height:290px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:13px;background:radial-gradient(circle at 50% 50%,#23374b,#0a1726 70%)}
+.moon{width:min(270px,72vw);aspect-ratio:1;border-radius:50%;position:relative;overflow:hidden;background:
+radial-gradient(ellipse at 28% 30%,#d8d4c9 0 3%,transparent 3.5%),
+radial-gradient(ellipse at 62% 22%,#777b7c 0 5%,transparent 5.7%),
+radial-gradient(ellipse at 70% 67%,#8d9290 0 8%,transparent 8.7%),
+radial-gradient(ellipse at 35% 72%,#b7b5aa 0 6%,transparent 6.7%),
+radial-gradient(ellipse at 48% 47%,#777d7e 0 12%,transparent 12.8%),
+radial-gradient(ellipse at 22% 55%,#858989 0 8%,transparent 8.8%),
+radial-gradient(ellipse at 80% 38%,#d3d0c5 0 4%,transparent 4.8%),
+radial-gradient(circle at 35% 35%,#c9c6bb,#888d8d 48%,#555e65 75%,#303d49 100%);
+box-shadow:inset -25px -15px 35px #101a27, inset 12px 8px 25px #ffffff35,0 0 45px #9daab633}
+.crater{position:absolute;border-radius:50%;border:2px solid #424b50aa;box-shadow:inset 3px 3px 7px #252d33aa,2px 2px 5px #ffffff22}
+.pin{position:absolute;transform:translate(-50%,-50%);border:2px solid #fff;background:#4bd0c2;color:#06202a;border-radius:50%;width:17px;height:17px;cursor:pointer;box-shadow:0 0 0 5px #4bd0c233}
+.pin.active{background:#f5c35e;box-shadow:0 0 0 7px #f5c35e44;width:21px;height:21px}
+.region-list{display:grid;gap:9px}
+.region-btn{text-align:left;background:#0b1929;border:1px solid var(--line);color:var(--text);padding:11px 12px;border-radius:10px;cursor:pointer}
+.region-btn.active{border-color:var(--cyan);background:#123044}
+.region-btn strong{display:block;font-size:13px}.region-btn small{color:var(--muted);font-size:11px}
+.region-meta{display:flex;justify-content:space-between;gap:10px;color:var(--muted);font-size:11px;margin-top:12px}
+@media(max-width:900px){.moon-explorer{grid-template-columns:1fr}}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#101f32;border:1px solid var(--line);border-radius:13px;padding:15px}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:24px;display:block;margin-top:5px}.map-panel{padding:18px}.map-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}.map-head h2{margin:0}.legend{display:flex;gap:12px;flex-wrap:wrap;color:var(--muted);font-size:11px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.mapgrid{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;background:#091624;border:1px solid #20354b;padding:10px;border-radius:12px}.cell{aspect-ratio:1;border:1px solid #ffffff20;border-radius:5px;cursor:pointer;transition:.15s;position:relative}.cell:hover,.cell.selected{outline:2px solid white;outline-offset:1px;transform:scale(1.04);z-index:1}.mapfoot{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-top:10px}.lower{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.result{background:#0b1929;border:1px solid var(--line);border-radius:12px;padding:15px;margin-top:12px}.prob{font-size:34px;font-weight:800;color:var(--green)}.tag{display:inline-block;border-radius:99px;padding:4px 9px;font-size:10px;font-weight:700;background:#183c35;color:#8be2bf}.reason{color:var(--muted);font-size:13px;margin:9px 0 0}.bar{height:8px;border-radius:99px;background:#26384c;overflow:hidden;margin-top:8px}.bar span{display:block;height:100%;background:linear-gradient(90deg,#25b987,#69d9a8)}.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}.mini div{background:#14263a;border-radius:9px;padding:10px}.mini small{display:block;color:var(--muted);font-size:10px}.mini b{font-size:14px}.footer{color:#71859e;font-size:11px;text-align:center;margin-top:25px}.notice{border:1px solid #715a2c;background:#332a19;color:#f3d99e;border-radius:10px;padding:11px 13px;font-size:11px;margin-top:15px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.lower{grid-template-columns:1fr}.hero{display:block}.hero-note{text-align:left;margin-top:12px}.nav{display:none}}
+@media(max-width:520px){main{padding:22px 4%}.mapgrid{gap:3px;padding:6px}.stats{gap:8px}.stat{padding:11px}.stat strong{font-size:20px}}
+.globe-dash{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(290px,1fr);gap:18px;margin-bottom:22px}
+.globe-view{position:relative;height:580px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#000;cursor:grab;touch-action:none}
+.globe-view:active{cursor:grabbing}.globe-view canvas{display:block}
+.gv-top{position:absolute;left:18px;top:16px;right:18px;display:flex;justify-content:space-between;align-items:start;pointer-events:none}
+.gv-top h2{margin:0;font-size:16px}.gv-top p{margin:3px 0 0;color:var(--muted);font-size:12px}
+.gv-read{position:absolute;left:18px;bottom:16px;font:12px ui-monospace,Consolas,monospace;color:#cfe6ff;background:#060d18cc;border:1px solid var(--line);border-radius:8px;padding:7px 11px}
+.gv-hint{position:absolute;right:18px;bottom:16px;font-size:11px;color:var(--muted)}
+.gv-live{font-size:11px;color:#7de0b8;border:1px solid #285e57;border-radius:99px;padding:4px 10px;white-space:nowrap}
+.site-card{display:flex;flex-direction:column;gap:14px}
+.site-name{font-size:24px;font-weight:800;line-height:1.15;margin:4px 0 2px}.site-coord{font:13px ui-monospace,Consolas,monospace;color:var(--cyan)}
+.site-metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px}.site-metrics div{background:#0b1929;border:1px solid var(--line);border-radius:10px;padding:11px}
+.site-metrics small{display:block;color:var(--muted);font-size:11px}.site-metrics b{font-size:20px}
+.site-bar{height:6px;background:#1c2d42;border-radius:9px;overflow:hidden;margin-top:7px}.site-bar span{display:block;height:100%;background:linear-gradient(90deg,#e36e70,#e5b34d,#2eb889)}
+.site-list{display:grid;gap:7px}.site-list .region-btn{display:flex;justify-content:space-between;align-items:center;width:100%}
+@media(max-width:1000px){.globe-dash{grid-template-columns:1fr}.globe-view{height:440px}}
+.cell{font-size:11px;font-weight:700;color:#06131f;padding:0;line-height:1.1}.cell small{display:block;font-size:9px;font-weight:600}
+.presets{display:grid;grid-template-columns:1fr 1fr;gap:8px}.presets .region-btn{text-align:center}
+.table-wrap{max-height:380px;overflow:auto;border:1px solid var(--line);border-radius:10px}table{width:100%;border-collapse:collapse;font-size:12px;white-space:nowrap}th,td{padding:7px 10px;text-align:right;border-bottom:1px solid #1d3046}th{position:sticky;top:0;background:#101f32;color:var(--muted)}tbody tr{cursor:pointer}tbody tr:hover,tr.selected{background:#173250}
+.filters{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}.filters .region-btn{padding:6px 12px;font-size:12px}
+.cell:focus-visible,.region-btn:focus-visible{outline:2px solid #fff}
+</style>
+</head>
+<body>
+<header><div class="brand">FIRM<span>SITE</span></div><nav class="nav"><span>Overview</span><span>Landing analysis</span><span>Methodology</span></nav><div class="status">● SYNTHETIC DATA</div></header>
+<main>
+<section class="hero"><div><div class="eyebrow">LUNAR LANDING SITE ANALYSIS</div><h1>Find a steadier place<br>to touch down.</h1><p>Explore how lunar terrain and lander design influence touchdown stability. Adjust the lander parameters, select a terrain patch and inspect the estimated landing outcome.</p></div><div class="hero-note">EARLY DESIGN TOOL<br>Synthetic terrain patches + stability estimate</div></section>
+<section class="globe-dash" aria-label="Lunar site selector">
+<div class="globe-view" id="globeView">
+<div class="gv-top"><div><h2 id="gvTitle">Lunar site selector</h2><p id="gvSub">Click a marked site on the Moon</p></div><div style="display:flex;gap:8px;pointer-events:auto"><button class="gv-live" id="gvBack" hidden style="background:none;cursor:pointer;color:var(--muted);border-color:var(--line)">← Globe</button><button class="gv-live" id="gvSlope" hidden style="background:none;cursor:pointer;color:var(--muted);border-color:var(--line)">Slope map off</button><button class="gv-live" id="gvGrid" style="background:none;cursor:pointer;color:var(--muted);border-color:var(--line)">Grid off</button><span class="gv-live" id="gvTex">Loading surface…</span></div></div>
+<div class="gv-read" id="gvRead">Hover the surface</div><div class="gv-hint">Drag to rotate · scroll to zoom</div>
+</div>
+<aside class="panel site-card">
+<div><small style="color:var(--muted);font-size:11px">SELECTED SITE</small><div class="site-name" id="siteName">—</div><div class="site-coord" id="regionCoords"></div></div>
+<div class="site-metrics">
+<div><small>Mean slope</small><b id="mSlope">—</b></div><div><small>Roughness</small><b id="mRough">—</b></div>
+<div><small>Noon sun elevation</small><b id="mSun">—</b></div><div><small>Hazard patches</small><b id="mCrater">—</b></div>
+</div>
+<div><small style="color:var(--muted);font-size:11px">SAFE PATCHES FOR THIS LANDER <b id="mScore" style="float:right;color:var(--text)">—</b></small><div class="site-bar"><span id="mBar"></span></div></div>
+<div class="site-list">
+<button class="region-btn" data-region="0"><strong>Mare Tranquillitatis</strong><small>8.5° N</small></button>
+<button class="region-btn" data-region="1"><strong>Oceanus Procellarum</strong><small>18.4° N</small></button>
+<button class="region-btn" data-region="2"><strong>Lunar South Pole</strong><small>89.0° S</small></button>
+<button class="region-btn" data-region="3"><strong>Mare Imbrium</strong><small>32.8° N</small></button>
+<button class="region-btn" data-region="4"><strong>Shiv Shakti Point</strong><small>69.4° S</small></button>
+<button class="region-btn" data-region="5"><strong>Mons Mouton</strong><small>84.6° S</small></button>
+</div>
+<button class="btn" style="background:#15263b;border:1px solid var(--cyan);color:var(--cyan)" onclick="G&&G.surface()">OPEN 3D SURFACE VIEW</button>
+<button class="btn" onclick="document.querySelector('.layout').scrollIntoView({behavior:'smooth'})">ANALYSE LANDING AT THIS SITE</button>
+</aside>
+</section>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<div class="layout">
+<aside class="panel">
+<h2>Lander configuration</h2><p class="sub">Change design parameters to update the screening results.</p>
+<div class="field"><label>Selected lunar region</label><div id="chosenRegion" style="color:var(--cyan);font-weight:700">Mare Tranquillitatis</div><p class="hint" style="margin-top:4px">Click a site on the Moon above.</p></div>
+<div class="field"><label>Lander preset</label><div class="presets"><button class="region-btn" id="pWide">Wide lander</button><button class="region-btn" id="pTall">Tall lander</button></div><p class="hint" id="source" style="margin-top:6px"></p></div>
+<div class="field"><label for="leg">Leg spread <output id="legV">3.0 m</output></label><input id="leg" type="range" min="1.5" max="5" step=".1" value="3"></div>
+<div class="field"><label for="cg">Centre-of-gravity height <output id="cgV">2.0 m</output></label><input id="cg" type="range" min=".8" max="3.5" step=".1" value="2"></div>
+<div class="field"><label for="mass">Lander mass <output id="massV">1,000 kg</output></label><input id="mass" type="range" min="300" max="2500" step="50" value="1000"></div>
+<div class="field"><label for="speed">Vertical touchdown speed <output id="speedV">1.0 m/s</output></label><input id="speed" type="range" min=".2" max="3" step=".1" value="1"></div>
+<div class="field"><label for="drift">Horizontal drift <output id="driftV">0.2 m/s</output></label><input id="drift" type="range" min="0" max="1.5" step=".05" value=".2"></div>
+<button class="btn" id="run">RUN LANDING ANALYSIS ↗</button>
+<p class="hint">Preset dimensions are assumed, because the data file does not give them. They are not specifications for a real mission.</p>
+<div class="notice">All patch values are synthetic. Mons Mouton rows are added placeholders, not part of the original data file. Preset results are read directly from the data; other settings are estimates fitted to it.</div>
+</aside>
+<section class="content">
+<div class="stats">
+<div class="stat"><small>SELECTED PATCH SLOPE</small><strong id="slopeStat">8.5°</strong></div>
+<div class="stat"><small>STATIC TIP LIMIT</small><strong id="limitStat">36.9°</strong></div>
+<div class="stat"><small>UPRIGHT CHANCE</small><strong id="probStat">90%</strong></div>
+<div class="stat"><small>HAZARD FLAG</small><strong id="hazStat">Clear</strong></div>
+</div>
+<div class="panel map-panel"><div class="map-head"><div><h2>Landing suitability map</h2><p class="sub" style="margin:3px 0 0">Select a patch to inspect its terrain and estimated stability.</p></div><div class="legend"><span><i class="dot" style="background:#2eb889"></i>Safe (75% or more)</span><span><i class="dot" style="background:#e5b34d"></i>Caution (40 to 74%)</span><span><i class="dot" style="background:#e36e70"></i>Not safe (below 40%)</span><span>B boulder, C crater</span></div></div><div class="mapgrid" id="map"></div><div class="mapfoot"><span>← West</span><span id="counts"></span><span>East →</span></div></div>
+<div class="panel"><h2>All patch data</h2><p class="sub">Click a row to inspect that patch.</p><div class="filters" id="filters"><button class="region-btn active" data-f="all">All</button><button class="region-btn" data-f="0">Safe</button><button class="region-btn" data-f="1">Caution</button><button class="region-btn" data-f="2">Not safe</button></div><div class="table-wrap"><table><thead><tr><th>Patch</th><th>Slope</th><th>Roughness</th><th>Boulder</th><th>Crater</th><th>Wide data</th><th>Tall data</th><th>Current</th><th>Verdict</th></tr></thead><tbody id="rows"></tbody></table></div></div>
+<div class="lower">
+<div class="panel"><h2>Selected patch assessment</h2><p class="sub">Screening result and reasons</p><div class="result"><div style="display:flex;justify-content:space-between;align-items:center"><span class="tag" id="statusTag">HIGHER SUITABILITY</span><span class="prob" id="probBig">90%</span></div><div class="bar"><span id="probBar" style="width:90%"></span></div><p class="reason" id="reason">The illustrative patch is below the static tip-over limit and has no blocking hazard in this demo.</p></div><div class="mini"><div><small>LOCAL SLOPE</small><b id="patchSlope">8.5°</b></div><div><small>ROUGHNESS INDEX</small><b id="rough">0.12</b></div><div><small>BOULDER FLAG</small><b id="boulder">No</b></div><div><small>CRATER FLAG</small><b id="crater">No</b></div><div><small>WIDE LANDER, DATA</small><b id="dWide"></b></div><div><small>TALL LANDER, DATA</small><b id="dTall"></b></div></div></div>
+<div class="panel"><h2>Design trade-off</h2><p class="sub">How the current geometry affects static stability</p><div class="result"><small style="color:var(--muted)">SIMPLIFIED STATIC SLOPE LIMIT</small><div style="font-size:30px;font-weight:800;margin:5px 0" id="tradeLimit">36.9°</div><p class="reason">Calculated from tan(θ) &lt; (L/2)/h. The upright estimate also allows a margin for touchdown motion.</p></div><div class="result"><small style="color:var(--muted)">INTERPRETATION</small><p class="reason" id="tradeText">Increasing leg spread or lowering the centre of gravity generally improves the static tip-over margin.</p></div></div>
+</div>
+</section>
+</div>
+<div class="footer">FIRMSITE STUDENT PROJECT PROTOTYPE · FOR EDUCATIONAL DEMONSTRATION ONLY · NOT FOR REAL MISSION DECISIONS</div>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const DATA=[[[2.0,0.0,1,1,0,0],[22.1,0.04,0,0,100,0],[21.3,0.08,0,0,100,0],[20.6,0.12,0,0,100,1],[10.5,0.36,0,0,100,80],[9.8,0.0,0,0,100,86],[9.1,0.04,0,1,0,0],[15.6,0.07,0,0,100,24],[14.9,0.11,0,0,100,32],[14.1,0.15,0,0,100,41],[4.1,0.39,0,0,100,100],[3.3,0.03,0,0,100,100],[2.6,0.07,0,0,100,100],[2.0,0.11,0,0,100,100],[8.4,0.14,0,0,100,94],[7.7,0.18,0,0,100,96],[6.9,0.22,0,0,100,97],[17.7,0.06,0,0,100,8],[17.0,0.1,0,0,100,12],[16.3,0.14,1,0,0,0],[6.2,0.38,0,0,100,99],[22.1,0.21,0,0,100,0],[21.3,0.25,0,1,0,0],[11.3,0.09,1,0,0,0],[10.5,0.13,0,0,100,82],[9.8,0.17,0,0,100,87],[9.1,0.21,0,0,100,91],[19.9,0.05,0,0,100,1],[14.9,0.28,0,0,100,30],[4.8,0.12,0,0,100,100],[4.1,0.16,0,0,100,100],[3.3,0.2,0,0,100,100],[2.6,0.24,0,0,100,100],[13.4,0.08,0,0,100,50],[12.7,0.12,0,0,100,55],[7.7,0.35,0,0,100,96],[18.5,0.19,0,0,100,5],[17.7,0.23,0,1,0,0],[17.0,0.27,0,0,100,14],[6.9,0.11,0,0,100,99],[6.2,0.15,0,0,100,98],[5.5,0.19,0,0,100,99],[12.0,0.22,0,0,100,66],[11.3,0.26,0,0,100,74],[10.5,0.3,0,0,100,82],[9.8,0.34,0,0,100,86],[20.6,0.18,1,0,0,0],[19.9,0.22,0,0,100,2],[19.2,0.26,0,0,100,3],[4.8,0.29,0,0,100,100],[4.1,0.33,0,0,100,100],[3.3,0.37,0,0,100,100],[14.1,0.21,0,1,0,0],[13.4,0.25,0,0,100,49],[12.7,0.29,0,0,100,61],[2.6,0.13,0,0,100,100],[18.5,0.36,1,0,0,0],[17.7,0.0,0,0,100,8],[7.7,0.24,0,0,100,96],[6.9,0.28,0,0,100,98],[6.2,0.32,0,0,100,98],[5.5,0.36,0,0,100,99],[16.3,0.2,0,0,100,17],[11.3,0.03,0,0,100,74],[10.5,0.07,0,0,100,80],[21.3,0.31,0,0,100,0],[20.6,0.35,0,0,100,1],[19.9,0.39,0,0,100,1],[9.8,0.23,0,0,100,87],[9.1,0.27,1,0,0,0],[4.1,0.1,0,0,100,100],[14.9,0.34,0,0,100,32],[14.1,0.38,0,0,100,41],[13.4,0.02,0,0,100,50],[3.3,0.26,0,0,100,100],[2.6,0.3,0,0,100,100],[2.0,0.34,0,0,100,100],[8.4,0.37,0,0,100,92],[7.7,0.01,0,0,100,96],[6.9,0.05,1,0,0,0],[6.2,0.09,0,0,100,99],[17.0,0.33,0,0,100,11],[16.3,0.37,0,0,100,18],[15.6,0.01,0,0,100,24],[22.1,0.04,0,0,100,0],[21.3,0.08,0,0,100,0],[20.6,0.12,0,0,100,1],[10.5,0.36,0,0,100,82],[9.8,0.0,0,0,100,88],[9.1,0.04,0,1,0,0],[8.4,0.08,0,0,100,93],[14.9,0.11,0,0,100,33],[14.1,0.15,0,0,100,38],[4.1,0.39,0,0,100,100],[3.3,0.03,0,0,100,100],[2.6,0.07,0,0,100,100]],[[22.1,0.25,1,0,0,0],[21.3,0.29,0,0,100,0],[20.6,0.33,0,0,100,1],[10.5,0.17,0,0,100,81],[9.8,0.21,0,0,100,86],[9.1,0.25,0,1,0,0],[8.4,0.29,0,0,100,93],[14.9,0.32,0,0,100,33],[14.1,0.36,0,0,100,41],[13.4,0.4,0,0,100,53],[24.2,0.24,0,0,100,0],[23.5,0.28,0,0,100,0],[22.8,0.32,0,0,100,0],[12.7,0.16,1,0,0,0],[7.7,0.39,0,0,100,96],[6.9,0.43,0,0,100,98],[17.7,0.27,0,0,100,7],[17.0,0.31,0,0,100,13],[16.3,0.35,0,0,100,17],[6.2,0.19,0,0,100,99],[5.5,0.23,0,1,0,0],[21.3,0.06,0,1,0,0],[11.3,0.3,0,0,100,75],[10.5,0.34,1,0,0,0],[9.8,0.38,0,0,100,87],[9.1,0.42,0,0,100,92],[19.9,0.26,0,0,100,2],[19.2,0.3,0,0,100,3],[14.1,0.13,0,0,100,37],[24.9,0.37,0,0,100,0],[24.2,0.41,0,0,100,0],[23.5,0.45,0,0,100,0],[13.4,0.29,0,0,100,49],[12.7,0.33,0,0,100,59],[12.0,0.37,0,0,100,65],[18.5,0.4,0,0,100,4],[17.7,0.44,0,1,0,0],[17.0,0.08,0,0,100,11],[6.9,0.32,0,0,100,97],[6.2,0.36,0,0,100,99],[5.5,0.4,0,0,100,99],[25.7,0.44,0,0,100,0],[11.3,0.07,0,0,100,74],[10.5,0.11,0,0,100,80],[9.8,0.15,0,0,100,88],[20.6,0.39,0,0,100,1],[19.9,0.43,1,0,0,0],[19.2,0.07,0,0,100,3],[9.1,0.31,0,0,100,90],[24.9,0.14,0,0,100,0],[24.2,0.18,0,0,100,0],[14.1,0.42,0,1,0,0],[13.4,0.06,0,0,100,51],[12.7,0.1,0,0,100,59],[12.0,0.14,0,0,100,69],[22.8,0.38,0,0,100,0],[17.7,0.21,1,0,0,0],[7.7,0.45,0,0,100,96],[6.9,0.09,0,0,100,97],[6.2,0.13,0,0,100,99],[5.5,0.17,0,0,100,99],[16.3,0.41,0,0,100,17],[15.6,0.45,0,0,100,24],[10.5,0.28,0,0,100,80],[21.3,0.12,0,0,100,1],[20.6,0.16,0,0,100,1],[19.9,0.2,0,0,100,2],[9.8,0.44,0,0,100,86],[9.1,0.08,0,0,100,91],[8.4,0.12,1,0,0,0],[14.9,0.15,0,0,100,32],[14.1,0.19,0,0,100,41],[13.4,0.23,0,0,100,50],[12.7,0.27,0,1,0,0],[23.5,0.11,0,0,100,0],[22.8,0.15,0,0,100,0],[22.1,0.19,0,0,100,0],[7.7,0.22,0,0,100,95],[6.9,0.26,0,0,100,98],[6.2,0.3,1,0,0,0],[17.0,0.14,0,0,100,13],[16.3,0.18,0,0,100,16],[15.6,0.22,0,0,100,26],[5.5,0.06,0,0,100,99],[21.3,0.29,0,0,100,0],[20.6,0.33,0,0,100,1],[10.5,0.17,0,0,100,81],[9.8,0.21,0,0,100,87],[9.1,0.25,0,1,0,0],[8.4,0.29,0,0,100,94],[19.2,0.13,0,0,100,3],[14.1,0.36,0,0,100,40],[13.4,0.4,0,0,100,46],[24.2,0.24,0,0,100,0],[23.5,0.28,0,0,100,0],[22.8,0.32,0,0,100,0]],[[22.5,0.56,1,0,0,0],[21.8,0.2,0,0,100,0],[11.7,0.44,0,0,100,71],[11.0,0.48,0,0,100,76],[10.3,0.52,0,1,0,0],[30.5,0.56,0,0,100,0],[20.4,0.4,0,0,100,1],[15.3,0.23,0,0,100,27],[14.6,0.27,0,0,100,35],[25.4,0.51,0,0,100,0],[24.7,0.55,0,0,100,0],[24.0,0.19,0,0,100,0],[13.9,0.43,0,0,100,42],[13.2,0.47,1,0,0,0],[29.0,0.3,0,0,100,0],[18.9,0.54,0,0,100,3],[18.2,0.18,0,0,100,5],[17.5,0.22,0,0,100,9],[16.8,0.26,0,0,100,14],[27.6,0.5,0,1,0,0],[26.9,0.54,0,0,100,0],[12.5,0.57,0,0,100,60],[11.7,0.21,0,0,100,70],[11.0,0.25,1,0,0,0],[10.3,0.29,0,0,100,84],[21.1,0.53,0,0,100,1],[20.4,0.57,0,0,100,2],[19.7,0.21,0,0,100,2],[26.1,0.24,0,0,100,0],[25.4,0.28,0,0,100,0],[24.7,0.32,0,0,100,0],[14.6,0.56,0,0,100,37],[13.9,0.2,0,0,100,44],[13.2,0.24,0,0,100,53],[12.5,0.28,0,0,100,59],[18.9,0.31,0,1,0,0],[18.2,0.35,0,0,100,6],[17.5,0.39,0,0,100,8],[28.3,0.23,0,0,100,0],[27.6,0.27,0,0,100,0],[26.9,0.31,0,0,100,0],[16.8,0.55,0,0,100,14],[11.7,0.38,0,0,100,70],[11.0,0.42,0,0,100,76],[21.8,0.26,0,0,100,0],[21.1,0.3,0,0,100,0],[20.4,0.34,1,0,0,0],[10.3,0.18,0,0,100,83],[30.5,0.22,0,0,100,0],[25.4,0.45,0,0,100,0],[15.3,0.29,1,1,0,0],[14.6,0.33,0,0,100,35],[13.9,0.37,0,0,100,45],[13.2,0.41,0,0,100,52],[24.0,0.25,0,0,100,0],[23.3,0.29,0,0,100,0],[18.2,0.52,1,0,0,0],[29.0,0.36,0,0,100,0],[28.3,0.4,0,0,100,0],[27.6,0.44,0,0,100,0],[17.5,0.28,0,0,100,10],[16.8,0.32,0,0,100,14],[16.1,0.36,0,0,100,20],[22.5,0.39,0,0,100,0],[21.8,0.43,0,0,100,1],[21.1,0.47,0,0,100,0],[11.0,0.31,0,0,100,77],[10.3,0.35,0,0,100,82],[30.5,0.39,0,0,100,0],[29.7,0.43,1,0,0,0],[15.3,0.46,0,0,100,26],[14.6,0.5,0,0,100,35],[13.9,0.54,0,1,0,0],[24.7,0.38,1,0,0,0],[24.0,0.42,0,0,100,0],[23.3,0.46,0,0,100,0],[13.2,0.3,0,0,100,55],[29.0,0.53,0,0,100,0],[28.3,0.57,0,0,100,0],[18.2,0.41,0,0,100,6],[17.5,0.45,0,0,100,10],[16.8,0.49,0,0,100,13],[16.1,0.53,0,0,100,21],[26.9,0.37,0,0,100,0],[21.8,0.2,0,0,100,0],[11.7,0.44,0,0,100,69],[11.0,0.48,0,0,100,76],[10.3,0.52,0,1,0,0],[30.5,0.56,0,0,100,0],[20.4,0.4,0,0,100,1],[19.7,0.44,0,0,100,2],[14.6,0.27,0,0,100,35],[25.4,0.51,0,0,100,0],[24.7,0.55,0,0,100,0],[24.0,0.19,0,0,100,0],[13.9,0.43,0,0,100,45]],[[14.3,0.26,1,0,0,0],[13.6,0.3,0,0,100,45],[24.4,0.14,0,0,100,0],[23.7,0.18,0,1,0,0],[23.0,0.22,0,0,100,0],[12.9,0.46,0,0,100,53],[12.2,0.1,0,0,100,65],[7.1,0.33,0,0,100,97],[17.9,0.17,0,0,100,9],[17.2,0.21,0,0,100,10],[16.5,0.25,0,0,100,15],[6.4,0.09,0,0,100,99],[26.6,0.13,0,0,100,0],[25.8,0.17,1,0,0,0],[11.4,0.2,0,0,100,71],[10.7,0.24,0,0,100,80],[10.0,0.28,0,0,100,86],[9.3,0.32,0,0,100,91],[20.1,0.16,0,1,0,0],[19.4,0.2,0,0,100,3],[18.6,0.24,0,0,100,4],[25.1,0.27,0,0,100,0],[24.4,0.31,0,0,100,0],[23.7,0.35,1,0,0,0],[13.6,0.19,0,0,100,46],[12.9,0.23,0,0,100,56],[12.2,0.27,0,0,100,64],[11.4,0.31,0,0,100,72],[17.9,0.34,0,0,100,6],[17.2,0.38,0,0,100,11],[7.1,0.22,0,0,100,97],[6.4,0.26,0,0,100,98],[26.6,0.3,0,0,100,0],[25.8,0.34,0,0,100,0],[15.8,0.18,0,0,100,21],[10.7,0.41,0,0,100,80],[10.0,0.45,0,0,100,83],[20.8,0.29,0,0,100,1],[20.1,0.33,0,0,100,1],[19.4,0.37,0,0,100,3],[9.3,0.21,1,0,0,0],[8.6,0.25,0,0,100,93],[24.4,0.48,0,0,100,0],[14.3,0.32,0,0,100,36],[13.6,0.36,0,0,100,50],[12.9,0.4,0,0,100,56],[12.2,0.44,1,0,0,0],[23.0,0.28,0,0,100,0],[22.2,0.32,0,0,100,0],[7.8,0.35,0,1,0,0],[7.1,0.39,1,0,0,0],[6.4,0.43,0,0,100,98],[26.6,0.47,0,0,100,0],[16.5,0.31,0,0,100,17],[15.8,0.35,0,0,100,22],[15.0,0.39,0,1,0,0],[21.5,0.42,0,0,100,1],[20.8,0.46,0,0,100,1],[20.1,0.1,0,0,100,1],[10.0,0.34,0,0,100,86],[9.3,0.38,0,0,100,89],[8.6,0.42,0,0,100,92],[7.8,0.46,0,0,100,96],[14.3,0.09,0,0,100,38],[13.6,0.13,0,0,100,46],[12.9,0.17,0,0,100,58],[23.7,0.41,0,0,100,0],[23.0,0.45,0,0,100,0],[22.2,0.09,0,0,100,0],[12.2,0.33,0,0,100,64],[7.1,0.16,0,0,100,98],[6.4,0.2,0,1,0,0],[17.2,0.44,0,0,100,12],[16.5,0.48,1,0,0,0],[15.8,0.12,0,0,100,23],[15.0,0.16,0,0,100,30],[25.8,0.4,0,0,100,0],[20.8,0.23,0,0,100,1],[10.7,0.47,0,0,100,82],[10.0,0.11,0,0,100,86],[9.3,0.15,0,0,100,90],[8.6,0.19,0,0,100,94],[19.4,0.43,0,0,100,3],[18.6,0.47,0,0,100,5],[13.6,0.3,0,0,100,47],[24.4,0.14,0,0,100,0],[23.7,0.18,0,1,0,0],[23.0,0.22,0,0,100,0],[12.9,0.46,0,0,100,56],[12.2,0.1,0,0,100,63],[11.4,0.14,0,0,100,74],[17.9,0.17,0,0,100,8],[17.2,0.21,0,0,100,12],[16.5,0.25,0,0,100,18],[6.4,0.09,0,0,100,99],[26.6,0.13,0,0,100,0]],[[12.2,0.5,1,0,0,0],[23.0,0.34,0,0,100,0],[22.3,0.38,0,1,0,0],[21.6,0.42,0,0,100,0],[11.5,0.26,0,0,100,72],[10.8,0.3,0,0,100,77],[10.0,0.34,0,0,100,86],[16.5,0.37,0,0,100,16],[15.8,0.41,0,0,100,22],[15.1,0.45,0,0,100,29],[14.4,0.49,0,0,100,37],[25.2,0.33,0,0,100,0],[24.4,0.37,0,0,100,0],[23.7,0.41,1,0,0,0],[9.3,0.44,0,0,100,90],[8.6,0.48,0,0,100,93],[28.8,0.52,0,0,100,0],[18.7,0.36,1,1,0,0],[18.0,0.4,0,0,100,7],[17.2,0.44,0,0,100,12],[16.5,0.48,0,0,100,16],[23.0,0.51,0,0,100,0],[22.3,0.15,0,0,100,0],[12.2,0.39,0,0,100,64],[11.5,0.43,0,0,100,71],[10.8,0.47,0,0,100,80],[10.0,0.51,0,0,100,84],[20.8,0.35,0,0,100,1],[15.8,0.18,0,0,100,20],[15.1,0.22,0,0,100,28],[25.9,0.46,0,0,100,0],[25.2,0.5,0,0,100,0],[24.4,0.14,0,0,100,0],[14.4,0.38,0,0,100,40],[13.6,0.42,0,0,100,44],[8.6,0.25,0,0,100,93],[19.4,0.49,0,0,100,3],[18.7,0.53,0,0,100,4],[18.0,0.17,0,0,100,8],[17.2,0.21,0,1,0,0],[28.0,0.45,1,0,0,0],[27.3,0.49,0,0,100,0],[12.9,0.52,0,0,100,54],[12.2,0.16,0,0,100,63],[11.5,0.2,0,0,100,73],[10.8,0.24,0,0,100,79],[21.6,0.48,0,0,100,0],[20.8,0.52,0,0,100,1],[20.1,0.16,0,0,100,1],[26.6,0.19,0,0,100,0],[25.9,0.23,1,0,0,0],[25.2,0.27,0,0,100,0],[15.1,0.51,0,0,100,32],[14.4,0.15,0,0,100,35],[13.6,0.19,0,1,0,0],[12.9,0.23,0,0,100,57],[19.4,0.26,0,0,100,3],[18.7,0.3,0,0,100,4],[8.6,0.14,0,0,100,93],[28.8,0.18,0,0,100,0],[28.0,0.22,0,0,100,0],[27.3,0.26,0,0,100,0],[17.2,0.5,0,0,100,11],[12.2,0.33,0,0,100,62],[11.5,0.37,0,0,100,70],[22.3,0.21,0,0,100,0],[21.6,0.25,0,0,100,0],[20.8,0.29,0,0,100,1],[10.8,0.53,0,0,100,79],[10.0,0.17,0,1,0,0],[25.9,0.4,0,1,0,0],[15.8,0.24,0,0,100,23],[15.1,0.28,0,0,100,31],[14.4,0.32,1,0,0,0],[13.6,0.36,0,0,100,47],[24.4,0.2,0,0,100,0],[23.7,0.24,0,0,100,0],[9.3,0.27,1,0,0,0],[8.6,0.31,0,0,100,94],[28.8,0.35,0,0,100,0],[28.0,0.39,0,0,100,0],[18.0,0.23,0,0,100,7],[17.2,0.27,0,0,100,11],[16.5,0.31,0,0,100,15],[23.0,0.34,0,0,100,0],[22.3,0.38,0,1,0,0],[21.6,0.42,0,0,100,0],[11.5,0.26,0,0,100,73],[10.8,0.3,0,0,100,80],[10.0,0.34,0,0,100,86],[9.3,0.38,0,0,100,90],[15.8,0.41,0,0,100,22],[15.1,0.45,0,0,100,29],[14.4,0.49,0,0,100,40],[25.2,0.33,0,0,100,0],[24.4,0.37,0,0,100,0]],[[12.3,0.52,0,0,100,63],[5.2,0.55,0,1,0,0],[14.9,0.17,0,0,100,31],[10.5,0.25,1,0,0,0],[25.5,0.43,0,0,100,0],[24.4,0.22,0,0,100,0],[21.9,0.51,0,0,100,0],[25.4,0.48,0,0,100,0],[10.1,0.33,0,0,100,85],[18.4,0.39,1,0,0,0],[16.9,0.4,0,0,100,13],[13.4,0.55,0,0,100,49],[18.1,0.31,0,0,100,7],[17.3,0.55,0,0,100,11],[12.4,0.45,0,0,100,62],[9.9,0.26,1,0,0,0],[24.4,0.24,0,0,100,0],[23.9,0.52,0,0,100,0],[21.2,0.17,0,0,100,1],[20.7,0.29,0,0,100,1],[23.0,0.45,0,0,100,0],[21.7,0.27,0,0,100,0],[17.0,0.25,0,0,100,13],[9.5,0.26,0,0,100,89],[14.1,0.55,0,0,100,41],[18.2,0.51,0,0,100,6],[16.2,0.19,0,0,100,18],[9.1,0.36,0,0,100,91],[28.6,0.55,0,0,100,0],[27.7,0.37,0,0,100,0],[24.0,0.43,0,0,100,0],[18.9,0.22,0,0,100,4],[22.0,0.46,0,0,100,0],[14.2,0.55,0,0,100,39],[26.3,0.34,0,0,100,0],[18.5,0.35,1,0,0,0],[13.0,0.3,0,0,100,54],[14.5,0.44,0,0,100,36],[14.0,0.49,0,0,100,42],[10.2,0.33,0,0,100,84],[19.4,0.43,0,0,100,3],[19.3,0.38,0,0,100,3],[13.0,0.19,0,0,100,54],[18.9,0.42,0,0,100,4],[8.0,0.48,0,1,0,0],[28.4,0.55,0,0,100,0],[20.6,0.17,0,0,100,1],[23.3,0.46,0,0,100,0],[14.0,0.45,0,0,100,42],[18.2,0.34,0,1,0,0],[24.1,0.53,0,0,100,0],[25.8,0.19,0,0,100,0],[19.6,0.55,0,0,100,2],[20.0,0.54,0,0,100,2],[9.0,0.3,0,0,100,91],[13.0,0.31,0,0,100,54],[14.2,0.26,0,0,100,39],[24.5,0.27,0,0,100,0],[22.3,0.36,0,0,100,0],[27.9,0.55,0,0,100,0],[12.8,0.46,0,0,100,57],[24.7,0.54,0,0,100,0],[23.9,0.53,0,0,100,0],[8.5,0.48,0,1,0,0],[27.1,0.47,1,0,0,0],[11.7,0.35,0,0,100,70],[8.9,0.37,0,0,100,92],[16.5,0.53,1,0,0,0],[12.8,0.29,1,1,0,0],[29.5,0.38,0,0,100,0],[16.9,0.18,0,0,100,13],[18.8,0.47,0,0,100,4],[22.0,0.23,0,0,100,0],[19.3,0.16,0,0,100,3],[13.3,0.41,0,0,100,51],[20.5,0.45,0,0,100,1],[23.0,0.41,0,0,100,0],[13.2,0.25,0,0,100,52],[12.6,0.2,0,0,100,59],[23.0,0.32,0,0,100,0],[30.0,0.55,0,0,100,0],[17.1,0.31,0,0,100,12],[10.7,0.2,0,0,100,80],[21.9,0.36,0,0,100,0],[14.8,0.31,0,0,100,32],[24.3,0.52,0,0,100,0],[8.5,0.47,0,0,100,94],[26.8,0.53,0,0,100,0],[16.9,0.17,0,0,100,13],[10.1,0.47,0,0,100,85],[19.2,0.28,0,0,100,3],[20.4,0.22,0,0,100,1],[10.4,0.31,0,0,100,82],[26.5,0.55,0,0,100,0],[24.0,0.27,0,0,100,0],[15.2,0.55,0,0,100,28]]];
+const regions=[['Mare Tranquillitatis',8.5,31.4],['Oceanus Procellarum',18.4,-57.4],['Lunar South Pole',-89,0],['Mare Imbrium',32.8,-15.6],['Shiv Shakti Point',-69.37,32.32],['Mons Mouton',-84.6,31]]
+ .map(([name,lat,lon],i)=>({name,lat,lon,patches:DATA[i].map((r,k)=>({id:k+1,slope:r[0],rough:r[1],boulder:!!r[2],crater:!!r[3],wide:r[4],tall:r[5]}))}));
+const fmt=(lat,lon)=>`${Math.abs(lat).toFixed(2)}° ${lat>=0?'N':'S'}, ${Math.abs(lon).toFixed(2)}° ${lon>=0?'E':'W'}`;
+const PRESETS={wide:{L:4.5,h:1.2},tall:{L:2,h:3}};
+const COL=['#2eb889','#e5b34d','#e36e70'],NAME=['Safe','Caution','Not safe'];
+let activeRegion=0,selected=1,filter='all',G=null;
+const terrain=()=>regions[activeRegion].patches;
+function values(){return {L:+$('leg').value,h:+$('cg').value,mass:+$('mass').value,speed:+$('speed').value,drift:+$('drift').value}}
+function limit(v){return Math.atan((v.L/2)/v.h)*180/Math.PI}
+function preset(v){if(v.mass!==1000||v.speed!==1||v.drift!==.2)return null;return Object.keys(PRESETS).find(k=>PRESETS[k].L===v.L&&PRESETS[k].h===v.h)||null}
+function phi(z){const t=1/(1+.2316419*Math.abs(z)),q=.3989423*Math.exp(-z*z/2)*t*(.3193815+t*(-.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-q:q}
+/* Fit to the tall-lander column: upright = Φ((13.34 − slope) / 3.19). Motion terms are assumed. */
+function assess(p,v){
+ const lim=limit(v),k=preset(v),hazard=p.boulder||p.crater;
+ const eff=lim-5.09-2*(v.speed-1)-8*(v.drift-.2)-Math.max(0,v.mass-1000)/1000;
+ const prob=hazard?0:k?p[k]:Math.round(100*phi((eff-p.slope)/3.19));
+ return {prob,lim,hazard,cls:prob>=75?0:prob>=40?1:2};
+}
+function chooseRegion(idx){
+ activeRegion=idx;const reg=regions[idx];
+ $('chosenRegion').textContent=reg.name;$('regionCoords').textContent=fmt(reg.lat,reg.lon);
+ document.querySelectorAll('[data-region]').forEach(b=>b.classList.toggle('active',+b.dataset.region===idx));
+ selected=1;update();if(G)G.focus(reg.lat,reg.lon);
+}
+function selectPatch(id){selected=id;update()}
+function renderMap(){
+ const v=values(),map=$('map'),n=[0,0,0];map.innerHTML='';let rows='';
+ terrain().forEach(p=>{
+  const a=assess(p,v),el=document.createElement('button'),flag=(p.boulder?'B':'')+(p.crater?'C':'');n[a.cls]++;
+  el.className='cell'+(p.id===selected?' selected':'');el.style.background=COL[a.cls];
+  el.innerHTML=p.id+'<small>'+(flag||a.prob+'%')+'</small>';
+  el.title=`Patch ${p.id}: ${NAME[a.cls]}, ${a.prob}% upright, slope ${p.slope.toFixed(1)}°`;el.setAttribute('aria-label',el.title);
+  el.onclick=()=>selectPatch(p.id);map.appendChild(el);
+  if(filter==='all'||+filter===a.cls)rows+=`<tr data-id="${p.id}" class="${p.id===selected?'selected':''}"><td>${p.id}</td><td>${p.slope.toFixed(1)}°</td><td>${p.rough.toFixed(2)}</td><td>${p.boulder?'Yes':'No'}</td><td>${p.crater?'Yes':'No'}</td><td>${p.wide}%</td><td>${p.tall}%</td><td>${a.prob}%</td><td style="color:${COL[a.cls]}">${NAME[a.cls]}</td></tr>`;
+ });
+ $('rows').innerHTML=rows||'<tr><td colspan="9">No patches in this group for the current lander.</td></tr>';
+ $('counts').textContent=`${n[0]} safe, ${n[1]} caution, ${n[2]} not safe`;
+ return n;
+}
+function renderExplorer(n){
+ const r=regions[activeRegion],t=r.patches,mean=k=>t.reduce((s,p)=>s+p[k],0)/t.length;
+ $('siteName').textContent=r.name+(activeRegion===5?' (placeholder data)':'');
+ $('mSlope').textContent=mean('slope').toFixed(1)+'°';$('mRough').textContent=mean('rough').toFixed(2);$('mSun').textContent=(90-Math.abs(r.lat)).toFixed(1)+'°';
+ $('mCrater').textContent=t.filter(p=>p.boulder||p.crater).length+' of 96';
+ const sc=Math.round(n[0]/96*100);$('mScore').textContent=sc+'%';$('mBar').style.width=sc+'%';
+}
+function update(){
+ const v=values(),p=terrain()[selected-1],a=assess(p,v),lim=a.lim,k=preset(v);
+ $('legV').textContent=v.L.toFixed(1)+' m';$('cgV').textContent=v.h.toFixed(1)+' m';$('massV').textContent=v.mass.toLocaleString()+' kg';$('speedV').textContent=v.speed.toFixed(1)+' m/s';$('driftV').textContent=v.drift.toFixed(2)+' m/s';
+ $('pWide').classList.toggle('active',k==='wide');$('pTall').classList.toggle('active',k==='tall');
+ $('source').textContent=k?`Showing the ${k} lander values from the data.`:'Custom lander: estimate fitted to the data.';
+ $('slopeStat').textContent=p.slope.toFixed(1)+'°';$('limitStat').textContent=lim.toFixed(1)+'°';$('probStat').textContent=a.prob+'%';$('hazStat').textContent=a.hazard?'Flagged':'Clear';
+ $('probBig').textContent=a.prob+'%';$('probBig').style.color=COL[a.cls];$('probBar').style.width=a.prob+'%';$('probBar').style.background=COL[a.cls];
+ $('patchSlope').textContent=p.slope.toFixed(1)+'°';$('rough').textContent=p.rough.toFixed(2);$('boulder').textContent=p.boulder?'Detected':'No';$('crater').textContent=p.crater?'Detected':'No';$('dWide').textContent=p.wide+'%';$('dTall').textContent=p.tall+'%';$('tradeLimit').textContent=lim.toFixed(1)+'°';
+ const why=[];if(p.boulder)why.push('a boulder is flagged');if(p.crater)why.push('a crater is flagged');
+ if(p.slope>=lim)why.push('the slope exceeds the static tip-over limit');
+ if(!why.length)why.push(['no hazard is flagged and this lander handles the slope','the slope is close to what this lander can handle','the slope is too steep for this lander with these touchdown settings'][a.cls]);
+ $('reason').textContent=`Patch ${p.id}: ${why.join('; ')}.`;
+ $('statusTag').textContent=NAME[a.cls].toUpperCase();$('statusTag').style.background=COL[a.cls];$('statusTag').style.color='#06131f';
+ $('tradeText').textContent=`${v.L.toFixed(1)} m leg spread and ${v.h.toFixed(1)} m CG height. A wider base or lower CG increases the tip-over margin. Boulder and crater patches stay unsafe for any setting.`;
+ renderExplorer(renderMap());if(G)G.refresh();
+}
+document.querySelectorAll('[data-region]').forEach(b=>b.addEventListener('click',()=>chooseRegion(+b.dataset.region)));
+['leg','cg','mass','speed','drift'].forEach(id=>$(id).addEventListener('input',update));
+function usePreset(k){$('leg').value=PRESETS[k].L;$('cg').value=PRESETS[k].h;$('mass').value=1000;$('speed').value=1;$('drift').value=.2;update()}
+$('pWide').onclick=()=>usePreset('wide');$('pTall').onclick=()=>usePreset('tall');
+$('filters').onclick=e=>{const b=e.target.closest('button');if(!b)return;filter=b.dataset.f;[...$('filters').children].forEach(x=>x.classList.toggle('active',x===b));renderMap()};
+$('rows').onclick=e=>{const t=e.target.closest('tr[data-id]');if(t)selectPatch(+t.dataset.id)};
+$('run').addEventListener('click',()=>{update();$('run').textContent='ANALYSIS UPDATED ✓';setTimeout(()=>$('run').textContent='RUN LANDING ANALYSIS ↗',1200)});
+function pickPoint(lat,lon){
+ const rad=Math.PI/180,dist=r=>Math.acos(Math.min(1,Math.sin(lat*rad)*Math.sin(r.lat*rad)+Math.cos(lat*rad)*Math.cos(r.lat*rad)*Math.cos((lon-r.lon)*rad)))/rad;
+ let best=0;regions.forEach((r,i)=>{if(dist(r)<dist(regions[best]))best=i});
+ if(dist(regions[best])<4)return chooseRegion(best);
+ $('gvSub').textContent=`No patch data at ${fmt(lat,lon)}. Pick one of the marked sites.`;
+}
+if(window.THREE)(()=>{
+ const el=$('globeView'),R=1,scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.z=3.6;
+ const ren=new THREE.WebGLRenderer({antialias:true,alpha:true});ren.setPixelRatio(Math.min(2,devicePixelRatio));el.prepend(ren.domElement);
+ 
+ const grp=new THREE.Group();scene.add(grp);
+ const blank=new THREE.DataTexture(new Uint8Array([128,128,128,255]),1,1);blank.needsUpdate=true;
+ const mat=new THREE.ShaderMaterial({uniforms:{map:{value:blank},bump:{value:blank},hasBump:{value:0},texel:{value:new THREE.Vector2(1/1024,1/512)},sunDir:{value:new THREE.Vector3(-1,.35,1.1).normalize()}},
+ vertexShader:`uniform sampler2D bump;uniform float hasBump;varying vec2 vUv;varying vec3 vN,vE,vNo,vP;void main(){vUv=uv;vec3 e=normalize(cross(vec3(0.,1.,0.),normal)+vec3(1e-5));mat3 m=mat3(modelMatrix);
+  vN=normalize(m*normal);vE=normalize(m*e);vNo=normalize(cross(vN,vE));vec3 pp=position+normal*(texture2D(bump,uv).r-.5)*.03*hasBump;vP=(modelMatrix*vec4(pp,1.)).xyz;gl_Position=projectionMatrix*viewMatrix*vec4(vP,1.);}`,
+ fragmentShader:`uniform sampler2D map,bump;uniform float hasBump;uniform vec2 texel;uniform vec3 sunDir;varying vec2 vUv;varying vec3 vN,vE,vNo,vP;
+  void main(){vec3 g=normalize(vN);float h=texture2D(bump,vUv).r;float hx=texture2D(bump,vUv+vec2(texel.x,0.)).r-h,hy=texture2D(bump,vUv+vec2(0.,texel.y)).r-h;
+  vec3 n=normalize(g-(vE*hx+vNo*hy)*6.*hasBump);vec3 V=normalize(cameraPosition-vP);
+  float mu0=max(dot(n,sunDir),0.),mu=max(dot(g,V),.05);float ls=mu0/(mu0+mu);
+  vec3 a=texture2D(map,vUv).rgb;vec3 c=a*ls*2.1+a*.012;gl_FragColor=vec4(pow(c,vec3(.95)),1.);}`});
+ const moon=new THREE.Mesh(new THREE.SphereGeometry(R,512,256),mat);grp.add(moon);
+ const base='https://cdn.jsdelivr.net/gh/vasturiano/globe.gl@master/example/moon-landing-sites/',ld=new THREE.TextureLoader();ld.setCrossOrigin('anonymous');
+ ld.load(base+'lunar_surface.jpg',t=>{t.anisotropy=ren.capabilities.getMaxAnisotropy();t.minFilter=THREE.LinearMipmapLinearFilter;mat.uniforms.map.value=t;$('gvTex').textContent='● Lunar surface map loaded'},undefined,()=>{mat.uniforms.map.value=procTex();$('gvTex').textContent='Offline surface (generated)'});
+ ld.load(base+'lunar_bumpmap.jpg',t=>{mat.uniforms.bump.value=t;mat.uniforms.texel.value.set(1/t.image.width,1/t.image.height);mat.uniforms.hasBump.value=1});
+ function procTex(){const c=document.createElement('canvas');c.width=2048;c.height=1024;const x=c.getContext('2d');x.fillStyle='#8a8985';x.fillRect(0,0,2048,1024);
+  for(let i=0;i<900;i++){const px=Math.random()*2048,py=Math.random()*1024,r=2+Math.pow(Math.random(),5)*90,g=x.createRadialGradient(px-r*.3,py-r*.3,0,px,py,r);
+   g.addColorStop(0,'#0003');g.addColorStop(.8,'#0002');g.addColorStop(1,'#fff1');x.fillStyle=g;x.beginPath();x.arc(px,py,r,0,7);x.fill()}
+  return new THREE.CanvasTexture(c)}
+ const v3=(lat,lon,r=R)=>{const p=(lon+180)*Math.PI/180,t=(90-lat)*Math.PI/180;return new THREE.Vector3(-Math.cos(p)*Math.sin(t)*r,Math.cos(t)*r,Math.sin(p)*Math.sin(t)*r)};
+ const gm=new THREE.LineBasicMaterial({color:0x66d9e8,transparent:true,opacity:.14}),gp=[];
+ for(let la=-60;la<=60;la+=30)for(let lo=-180;lo<180;lo+=4)gp.push(v3(la,lo,1.002),v3(la,lo+4,1.002));
+ for(let lo=-180;lo<180;lo+=30)for(let la=-88;la<88;la+=4)gp.push(v3(la,lo,1.002),v3(la+4,lo,1.002));
+ const grid=new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(gp),gm);grid.visible=false;grp.add(grid);
+ $('gvGrid').onclick=()=>{grid.visible=!grid.visible;$('gvGrid').textContent=grid.visible?'Grid on':'Grid off'};
+ const sp=[];for(let i=0;i<2500;i++){const v=new THREE.Vector3().randomDirection?new THREE.Vector3().randomDirection():new THREE.Vector3(Math.random()-.5,Math.random()-.5,Math.random()-.5).normalize();sp.push(v.multiplyScalar(40))}
+ scene.add(new THREE.Points(new THREE.BufferGeometry().setFromPoints(sp),new THREE.PointsMaterial({color:0xffffff,size:1.1,sizeAttenuation:false,transparent:true,opacity:.7})));
+ const dots=regions.map(({lat:la,lon:lo})=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.008,12,10),new THREE.MeshBasicMaterial({color:0x66d9e8}));m.position.copy(v3(la,lo,1.004));grp.add(m);return m});
+ const ring=new THREE.Mesh(new THREE.RingGeometry(.022,.028,48),new THREE.MeshBasicMaterial({color:0xf2bd54,side:THREE.DoubleSide}));grp.add(ring);
+ const tgt={x:0,y:0};let spin=true;
+ G={focus(lat,lon){const p=v3(lat,lon,1.006);ring.position.copy(p);ring.lookAt(p.clone().multiplyScalar(2));
+  dots.forEach((d,i)=>d.material.color.set(i===activeRegion?0xf2bd54:0x66d9e8));
+  tgt.x=lat*Math.PI/180;let y=Math.PI/2-(lon+180)*Math.PI/180;y+=Math.round((grp.rotation.y-y)/(2*Math.PI))*2*Math.PI;tgt.y=y;spin=false;if(mode==='surf')buildSurface()},refresh(){if(mode==='surf')paint()}};
+ const ray=new THREE.Raycaster(),ms=new THREE.Vector2();
+ function hit(e){const b=el.getBoundingClientRect();ms.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ms,cam);
+  const h=ray.intersectObject(moon)[0];if(!h)return null;const p=moon.worldToLocal(h.point.clone()).normalize();
+  let lon=Math.atan2(p.z,-p.x)*180/Math.PI-180;if(lon<-180)lon+=360;return [Math.asin(p.y)*180/Math.PI,lon]}
+ let mode='globe',terr=null,tiles=[],bySlope=false,tileTxt='';const sv={th:0,ph:.8,d:14};
+ const S={scene:new THREE.Scene(),cam:new THREE.PerspectiveCamera(45,1,.05,200)};S.scene.background=new THREE.Color(0);
+ S.scene.add(new THREE.AmbientLight(0xffffff,.55));const sl=new THREE.DirectionalLight(0xfff4e6,.8);sl.castShadow=true;sl.shadow.mapSize.set(2048,2048);
+ Object.assign(sl.shadow.camera,{left:-9,right:9,top:9,bottom:-9,near:1,far:80});sl.shadow.bias=-.0006;S.scene.add(sl,sl.target);
+ ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;
+ const gc=document.createElement('canvas');gc.width=gc.height=256;{const x=gc.getContext('2d'),d=x.createImageData(256,256);for(let i=0;i<d.data.length;i+=4){const v=180+Math.random()*75;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=255}x.putImageData(d,0,0)}
+ const grain=new THREE.CanvasTexture(gc);grain.wrapS=grain.wrapT=THREE.RepeatWrapping;grain.repeat.set(30,30);
+ const hs=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+ const vn=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,g=y-j,u=f*f*(3-2*f),v=g*g*(3-2*g);return(hs(i,j)*(1-u)+hs(i+1,j)*u)*(1-v)+(hs(i,j+1)*(1-u)+hs(i+1,j+1)*u)*v};
+ function buildSurface(){
+  const r=regions[activeRegion],W=1.05;
+  if(terr){S.scene.remove(terr);terr.traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose()})}
+  terr=new THREE.Group();
+  tiles=r.patches.map((p,i)=>{
+   const g=new THREE.BoxGeometry(W,.5,W),a=i*2.4,k=Math.tan(p.slope*Math.PI/180),v=g.attributes.position;
+   for(let j=0;j<v.count;j++)if(v.getY(j)>0){const x=v.getX(j),z=v.getZ(j);v.setY(j,.25+k*(x*Math.cos(a)+z*Math.sin(a)))}
+   g.computeVertexNormals();
+   const m=new THREE.Mesh(g,new THREE.MeshStandardMaterial({roughness:1}));m.position.set((i%12-5.5)*1.12,0,(Math.floor(i/12)-3.5)*1.12);m.userData={id:p.id};m.castShadow=m.receiveShadow=true;
+   const top=(x,z)=>.25+k*(x*Math.cos(a)+z*Math.sin(a));
+   const rock=(x,z,s)=>{const o=new THREE.Mesh(new THREE.DodecahedronGeometry(s),new THREE.MeshStandardMaterial({color:0x6f6b65,roughness:1,flatShading:true}));o.position.set(x,top(x,z)+s*.6,z);o.castShadow=true;m.add(o)};
+   for(let n=0;n<Math.round(p.rough*20);n++)rock(Math.sin(n*12.9+i)*.42,Math.cos(n*7.3+i*3)*.42,.03);
+   if(p.boulder)rock(.18,.18,.17);
+   if(p.crater){const c=new THREE.Mesh(new THREE.TorusGeometry(.24,.05,8,24),new THREE.MeshStandardMaterial({color:0x222a33}));c.rotation.set(-Math.PI/2-Math.atan(k*Math.sin(a)),Math.atan(k*Math.cos(a))*-1,0);c.position.set(0,top(0,0)+.03,0);m.add(c)}
+   const e=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:0xffffff}));m.add(e);m.userData.edge=e;
+   terr.add(m);return m});
+  S.scene.add(terr);sl.position.set(14,18,8);
+  $('gvTitle').textContent=r.name+' · patches';$('gvSub').textContent='Built from synthetic patch data · tilt direction is illustrative';
+  paint();
+ }
+ function paint(){
+  const v=values(),t=terrain();
+  tiles.forEach((m,i)=>{const p=t[i];m.material.color.set(bySlope?(p.slope<8?'#d9d9d4':p.slope<15?'#9b9b98':'#62625f'):COL[assess(p,v).cls]);m.userData.edge.visible=p.id===selected});
+  const p=t[selected-1],a=assess(p,v);tileTxt=`Patch ${p.id} · ${NAME[a.cls]} · ${a.prob}% · slope ${p.slope.toFixed(1)}°`;$('gvRead').textContent=tileTxt;
+ }
+ function pickTile(e){const b=el.getBoundingClientRect();ms.set((e.clientX-b.left)/b.width*2-1,-(e.clientY-b.top)/b.height*2+1);ray.setFromCamera(ms,S.cam);const h=ray.intersectObjects(tiles)[0];return h&&h.object.userData.id}
+ function sCam(){S.cam.position.set(Math.sin(sv.th)*Math.cos(sv.ph)*sv.d,Math.sin(sv.ph)*sv.d,Math.cos(sv.th)*Math.cos(sv.ph)*sv.d);S.cam.lookAt(0,0,0)}
+ function surfMove(e){
+  if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;sv.th-=dx*.005;sv.ph=Math.max(.1,Math.min(1.45,sv.ph+dy*.005));return}
+  const id=pickTile(e);if(!id){$('gvRead').textContent=tileTxt;return}
+  const p=terrain()[id-1],a=assess(p,values());$('gvRead').textContent=`Patch ${id} · ${NAME[a.cls]} · ${a.prob}% · slope ${p.slope.toFixed(1)}°`}
+ G.surface=()=>{mode='surf';buildSurface();$('gvBack').hidden=$('gvSlope').hidden=false;$('gvSlope').textContent=bySlope?'Colour: slope':'Colour: safety';$('gvGrid').hidden=true};
+ $('gvBack').onclick=()=>{mode='globe';$('gvBack').hidden=$('gvSlope').hidden=true;$('gvGrid').hidden=false;$('gvTitle').textContent='Lunar site selector';$('gvSub').textContent='Click a marked site on the Moon';$('gvRead').textContent='Hover the surface'};
+ $('gvSlope').onclick=()=>{bySlope=!bySlope;$('gvSlope').textContent=bySlope?'Colour: slope':'Colour: safety';paint()};
+ let drag=null;
+ el.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,x0:e.clientX,y0:e.clientY,moved:0};el.setPointerCapture(e.pointerId)});
+ el.addEventListener('pointermove',e=>{if(mode==='surf')return surfMove(e);const h=hit(e);$('gvRead').textContent=h?'LAT/LON  '+fmt(h[0],h[1]):'Hover the surface';
+  if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.moved+=Math.abs(dx)+Math.abs(dy);drag.x=e.clientX;drag.y=e.clientY;spin=false;
+  tgt.y+=dx*.006;tgt.x=Math.max(-1.5,Math.min(1.5,tgt.x+dy*.006))});
+ el.addEventListener('pointerup',e=>{if(mode==='surf'){if(drag&&Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0)<6){const id=pickTile(e);if(id)selectPatch(id)}drag=null;return}if(drag&&drag.moved<5){const h=hit(e);if(h)pickPoint(h[0],h[1])}drag=null});
+ el.addEventListener('wheel',e=>{e.preventDefault();if(mode==='surf'){sv.d=Math.max(4,Math.min(30,sv.d+e.deltaY*.01));return}cam.position.z=Math.max(1.6,Math.min(6,cam.position.z+e.deltaY*.002))},{passive:false});
+ function size(){const w=el.clientWidth,h=el.clientHeight;ren.setSize(w,h);cam.aspect=w/h;cam.updateProjectionMatrix();S.cam.aspect=w/h;S.cam.updateProjectionMatrix()}size();addEventListener('resize',size);
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ (function loop(){if(spin&&!still)tgt.y+=.0015;grp.rotation.x+=(tgt.x-grp.rotation.x)*.08;grp.rotation.y+=(tgt.y-grp.rotation.y)*.08;if(mode==='surf'){sCam();ren.render(S.scene,S.cam)}else ren.render(scene,cam);requestAnimationFrame(loop)})();
+})();
+usePreset('tall');chooseRegion(0);
+</script>
+</body>
+</html>

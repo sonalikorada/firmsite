@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>FIRMSITE | Lunar Landing Site Analysis & 3D Touchdown Demo</title>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <div class="brand">FIRM<span>SITE</span><small>AVISHKAAR SEASON-4 · LUNAR LANDING INTELLIGENCE</small></div>
+      <div class="topbar-right">
+        <span id="modelBadge" class="pill">Procedural Lander</span>
+        <div id="apiStatus" class="pill pending">Connecting to API…</div>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow">AVISHKAAR SEASON-4 SOFTWARE PROTOTYPE</p>
+          <h1>Choose the ground.<br><em>Test the touchdown.</em></h1>
+          <p>Explore synthetic lunar regions, inspect terrain hazards, evaluate transparent landing-site screening classifications, and watch an interactive 3D lunar lander descend, touch down, bounce, and stabilize.</p>
+        </div>
+        <div class="stage-strip" aria-label="Landing sequence stages">
+          <div class="stage-step active" data-stage="READY">1. Ready</div>
+          <div class="stage-step" data-stage="DESCENDING">2. Descending</div>
+          <div class="stage-step" data-stage="TOUCHDOWN">3. Touchdown</div>
+          <div class="stage-step" data-stage="BOUNCING">4. Bouncing</div>
+          <div class="stage-step" data-stage="STABILIZED">5. Stabilized</div>
+        </div>
+      </section>
+
+      <div class="notice" id="dataNotice">Loading supplied project datasets…</div>
+      <div class="error-banner" id="errorBanner" hidden></div>
+
+      <section class="workspace">
+        <!-- LEFT CONTROL PANEL -->
+        <aside class="panel controls">
+          <h2>Mission Configuration</h2>
+          <label>Landing region
+            <select id="regionSelect"></select>
+          </label>
+          <label>Terrain patch
+            <select id="patchSelect"></select>
+          </label>
+
+          <div class="patch-facts" id="patchFacts">Select a patch to inspect its data.</div>
+
+          <h2 class="subhead">Lander Configuration</h2>
+          <label>Mass <output id="massOut">1000 kg</output>
+            <input id="mass" type="range" min="300" max="3000" step="50" value="1000">
+          </label>
+          <label>Leg spread <output id="legOut">4.5 m</output>
+            <input id="leg" type="range" min="2" max="8" step="0.1" value="4.5">
+          </label>
+          <label>Centre of gravity height <output id="cgOut">1.2 m</output>
+            <input id="cg" type="range" min="0.5" max="4" step="0.1" value="1.2">
+          </label>
+          <label>Vertical touchdown speed <output id="verticalOut">1.0 m/s</output>
+            <input id="vertical" type="range" min="0" max="5" step="0.1" value="1">
+          </label>
+          <label>Horizontal drift <output id="driftOut">0.20 m/s</output>
+            <input id="drift" type="range" min="0" max="2" step="0.05" value="0.2">
+          </label>
+
+          <div class="bounce-preview" id="bouncePreview">
+            <div><small>1st bounce peak*</small><strong id="prevApex">~0.35 m</strong></div>
+            <div><small>Max bounces*</small><strong id="prevCount">3</strong></div>
+            <div><small>Restitution*</small><strong id="prevRest">0.46</strong></div>
+          </div>
+
+          <button id="analyzeBtn" class="primary">Analyze Selected Patch</button>
+          <button id="startLandingBtn" class="accent">▶ Start Landing</button>
+
+          <div class="btn-row">
+            <button id="replayBtn" class="secondary">↻ Replay</button>
+            <button id="pauseBtn" class="secondary">⏸ Pause</button>
+            <button id="resetBtn" class="secondary">↺ Reset</button>
+          </div>
+
+          <p class="small disclaimer">
+            <strong>*Illustrative preview:</strong> Adjusting sliders immediately reshapes the 3D lander (leg spread, CoG height, mass bulk) and scales the bounce response (heavier mass = shorter, fewer bounces &amp; deeper shock compression; lighter mass = higher, bouncier rebounds). Not a validated aerospace physics solver or proof of real lunar landing safety.
+          </p>
+        </aside>
+
+        <!-- RIGHT 3D VIEWPORT + TELEMETRY + RESULTS -->
+        <section class="visual-col">
+          <div class="panel visual">
+            <div class="visual-head">
+              <div>
+                <p class="eyebrow">LIVE 3D LUNAR DEMONSTRATION</p>
+                <h2 id="sceneTitle">Lunar landing environment</h2>
+              </div>
+              <div class="head-badges">
+                <span id="simState" class="pill">READY</span>
+              </div>
+            </div>
+
+            <div class="scene-wrap">
+              <div id="scene" aria-label="Interactive 3D lunar lander scene"></div>
+              <div class="cam-tools" aria-label="Camera controls">
+                <button id="zoomInBtn" title="Zoom in" aria-label="Zoom in">＋</button>
+                <button id="zoomOutBtn" title="Zoom out" aria-label="Zoom out">－</button>
+                <button id="resetCamBtn" title="Reset camera">⌂ Reset View</button>
+              </div>
+              <div class="scene-overlay-badge">ILLUSTRATIVE VISUAL ANIMATION</div>
+            </div>
+            <div class="scene-help">Drag to rotate · Scroll or pinch to zoom · Simulated with lunar surface gravity (<strong>g = 1.62 m/s²</strong>)</div>
+
+            <!-- POST-LANDING SAFETY RESULT BANNER -->
+            <div class="outcome-banner idle" id="outcomeBanner" role="status" aria-live="polite">
+              <strong id="outcomeTitle">Landing outcome will appear here after touchdown</strong>
+              <span id="outcomeDetail">Select a region and patch, then click <b>Start Landing</b> to evaluate whether the region is safe or unsafe.</span>
+            </div>
+
+            <!-- LIVE TELEMETRY PANEL -->
+            <div class="telemetry-panel">
+              <div class="telemetry-head">
+                <h3>Live Landing Telemetry <small>(illustrative values · Moon gravity 1.62 m/s²)</small></h3>
+              </div>
+              <div class="telemetry-grid">
+                <div><small>Altitude</small><strong id="telAlt">5.50 m</strong></div>
+                <div><small>Descent velocity</small><strong id="telVel">0.00 m/s</strong></div>
+                <div><small>Vertical movement</small><strong id="telMove">STATIONARY</strong></div>
+                <div><small>Landing phase</small><strong id="telPhase">READY</strong></div>
+                <div><small>Touchdown status</small><strong id="telTouch">AWAITING</strong></div>
+                <div><small>Bounce count</small><strong id="telBounce">0</strong></div>
+                <div><small>Stabilization</small><strong id="telStab">PENDING</strong></div>
+              </div>
+              <div class="spark-wrap">
+                <div class="spark-label"><span>Altitude vs. Time (watch touchdown &amp; damped bounce peaks)</span><span id="sparkMeta">0.0 m</span></div>
+                <canvas id="altChart" width="760" height="86"></canvas>
+              </div>
+            </div>
+          </div>
+
+          <!-- LANDING-SITE ASSESSMENT -->
+          <div class="panel">
+            <div class="visual-head">
+              <div>
+                <p class="eyebrow">TRANSPARENT SCREENING ASSESSMENT</p>
+                <h2>Patch Suitability Analysis</h2>
+              </div>
+              <span class="pill subtle">Rule-based · No fabricated ML</span>
+            </div>
+            <div class="result-grid">
+              <div><small>Classification</small><strong id="verdict">Awaiting analysis</strong></div>
+              <div><small>Terrain slope</small><strong id="slope">—</strong></div>
+              <div><small>Static tip-over limit</small><strong id="limit">—</strong></div>
+              <div><small>Static margin</small><strong id="margin">—</strong></div>
+            </div>
+            <div class="hazard-chips" id="hazardChips"></div>
+            <div class="explain">
+              <h3>Why this classification?</h3>
+              <ul id="reasons"><li>Choose a region and patch, then analyze.</li></ul>
+            </div>
+          </div>
+        </section>
+      </section>
+
+      <!-- REGIONAL HEATMAP & CHARTS -->
+      <section class="panel regional-panel">
+        <div class="visual-head">
+          <div>
+            <p class="eyebrow">SYNTHETIC DATASET EXPLORER</p>
+            <h2 id="regionalTitle">Regional Patch Suitability Map</h2>
+          </div>
+          <div class="legend">
+            <span><i class="dot pass"></i>SCREENING-PASS</span>
+            <span><i class="dot caution"></i>CAUTION</span>
+            <span><i class="dot avoid"></i>AVOID</span>
+          </div>
+        </div>
+
+        <div class="regional-stats" id="regionalStats">
+          <div><small>Screening-Pass</small><strong id="statPass">—</strong></div>
+          <div><small>Caution</small><strong id="statCaution">—</strong></div>
+          <div><small>Avoid</small><strong id="statAvoid">—</strong></div>
+          <div><small>Avg Slope</small><strong id="statAvgSlope">—</strong></div>
+          <div><small>Avg Roughness</small><strong id="statAvgRough">—</strong></div>
+        </div>
+
+        <div class="regional-grid">
+          <div>
+            <div class="patch-heatmap" id="patchHeatmap" aria-label="Interactive 96-patch suitability heatmap"></div>
+            <p class="small" style="margin-top:8px">Click any patch cell (1–96) to inspect it and re-run the screening assessment.</p>
+          </div>
+          <div class="chart-card">
+            <h3>Slope Distribution (Selected Region)</h3>
+            <canvas id="slopeHist" width="380" height="195"></canvas>
+            <p class="small" id="mlNote">Screening uses transparent deterministic thresholds on SYNTHETIC CSV records.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- FUSION 360 GLB / STEP INTEGRATION -->
+      <section class="panel lower" id="cadDropZone">
+        <div>
+          <p class="eyebrow">FUSION 360 → THREE.JS PIPELINE</p>
+          <h2>Use Your Team's CAD Lunar Lander (<code>.step</code> / <code>.glb</code> / <code>.obj</code> / <code>.stl</code>)</h2>
+          <p>Drop a Fusion 360 <code>.step</code>/<code>.stp</code>, <code>.glb</code>, <code>.gltf</code>, <code>.obj</code>, or <code>.stl</code> file right here — or click the button below to preview it immediately in the 3D landing &amp; bounce scene. For automatic loading on startup, place your GLB at <code>frontend/public/models/lander.glb</code>.</p>
+          <div class="glb-controls">
+            <button id="uploadModelBtn" type="button" class="file-btn">Upload / Preview CAD Model</button>
+            <input id="glbInput" type="file" accept=".glb,.gltf,.obj,.stl,.step,.stp" class="sr-only" />
+            <button id="useProceduralBtn" type="button" class="secondary small-btn">Use Procedural Lander</button>
+            <span id="glbStatus" class="small">Active: Procedural aerospace lander</span>
+          </div>
+        </div>
+        <div class="mini-stat"><strong>6</strong><span>candidate regions</span></div>
+        <div class="mini-stat"><strong>576</strong><span>synthetic patches</span></div>
+      </section>
+
+      <footer>
+        FIRMSITE STUDENT PROTOTYPE · AVISHKAAR SEASON-4 · SYNTHETIC DEMONSTRATION DATA ONLY · NOT FOR REAL MISSION DECISIONS
+      </footer>
+    </main>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

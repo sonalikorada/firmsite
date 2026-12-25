@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Node / Frontend dependencies (frontend/dist IS kept so Render Python serves it directly!)
+frontend/node_modules/
+
+# Environment & OS files
+.env
+frontend/.env
+backend/.env
+.DS_Store
+Thumbs.db

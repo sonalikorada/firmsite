@@ -1,0 +1,481 @@
+data_type,region,patch,slope_deg,roughness,boulder,crater,wide_upright_pct,tall_upright_pct
+SYNTHETIC,Mare Tranquillitatis,1,2.0,0.00,yes,yes,0,0
+SYNTHETIC,Mare Tranquillitatis,2,22.1,0.04,no,no,100,0
+SYNTHETIC,Mare Tranquillitatis,3,21.3,0.08,no,no,100,0
+SYNTHETIC,Mare Tranquillitatis,4,20.6,0.12,no,no,100,1
+SYNTHETIC,Mare Tranquillitatis,5,10.5,0.36,no,no,100,80
+SYNTHETIC,Mare Tranquillitatis,6,9.8,0.00,no,no,100,86
+SYNTHETIC,Mare Tranquillitatis,7,9.1,0.04,no,yes,0,0
+SYNTHETIC,Mare Tranquillitatis,8,15.6,0.07,no,no,100,24
+SYNTHETIC,Mare Tranquillitatis,9,14.9,0.11,no,no,100,32
+SYNTHETIC,Mare Tranquillitatis,10,14.1,0.15,no,no,100,41
+SYNTHETIC,Mare Tranquillitatis,11,4.1,0.39,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,12,3.3,0.03,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,13,2.6,0.07,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,14,2.0,0.11,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,15,8.4,0.14,no,no,100,94
+SYNTHETIC,Mare Tranquillitatis,16,7.7,0.18,no,no,100,96
+SYNTHETIC,Mare Tranquillitatis,17,6.9,0.22,no,no,100,97
+SYNTHETIC,Mare Tranquillitatis,18,17.7,0.06,no,no,100,8
+SYNTHETIC,Mare Tranquillitatis,19,17.0,0.10,no,no,100,12
+SYNTHETIC,Mare Tranquillitatis,20,16.3,0.14,yes,no,0,0
+SYNTHETIC,Mare Tranquillitatis,21,6.2,0.38,no,no,100,99
+SYNTHETIC,Mare Tranquillitatis,22,22.1,0.21,no,no,100,0
+SYNTHETIC,Mare Tranquillitatis,23,21.3,0.25,no,yes,0,0
+SYNTHETIC,Mare Tranquillitatis,24,11.3,0.09,yes,no,0,0
+SYNTHETIC,Mare Tranquillitatis,25,10.5,0.13,no,no,100,82
+SYNTHETIC,Mare Tranquillitatis,26,9.8,0.17,no,no,100,87
+SYNTHETIC,Mare Tranquillitatis,27,9.1,0.21,no,no,100,91
+SYNTHETIC,Mare Tranquillitatis,28,19.9,0.05,no,no,100,1
+SYNTHETIC,Mare Tranquillitatis,29,14.9,0.28,no,no,100,30
+SYNTHETIC,Mare Tranquillitatis,30,4.8,0.12,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,31,4.1,0.16,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,32,3.3,0.20,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,33,2.6,0.24,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,34,13.4,0.08,no,no,100,50
+SYNTHETIC,Mare Tranquillitatis,35,12.7,0.12,no,no,100,55
+SYNTHETIC,Mare Tranquillitatis,36,7.7,0.35,no,no,100,96
+SYNTHETIC,Mare Tranquillitatis,37,18.5,0.19,no,no,100,5
+SYNTHETIC,Mare Tranquillitatis,38,17.7,0.23,no,yes,0,0
+SYNTHETIC,Mare Tranquillitatis,39,17.0,0.27,no,no,100,14
+SYNTHETIC,Mare Tranquillitatis,40,6.9,0.11,no,no,100,99
+SYNTHETIC,Mare Tranquillitatis,41,6.2,0.15,no,no,100,98
+SYNTHETIC,Mare Tranquillitatis,42,5.5,0.19,no,no,100,99
+SYNTHETIC,Mare Tranquillitatis,43,12.0,0.22,no,no,100,66
+SYNTHETIC,Mare Tranquillitatis,44,11.3,0.26,no,no,100,74
+SYNTHETIC,Mare Tranquillitatis,45,10.5,0.30,no,no,100,82
+SYNTHETIC,Mare Tranquillitatis,46,9.8,0.34,no,no,100,86
+SYNTHETIC,Mare Tranquillitatis,47,20.6,0.18,yes,no,0,0
+SYNTHETIC,Mare Tranquillitatis,48,19.9,0.22,no,no,100,2
+SYNTHETIC,Mare Tranquillitatis,49,19.2,0.26,no,no,100,3
+SYNTHETIC,Mare Tranquillitatis,50,4.8,0.29,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,51,4.1,0.33,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,52,3.3,0.37,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,53,14.1,0.21,no,yes,0,0
+SYNTHETIC,Mare Tranquillitatis,54,13.4,0.25,no,no,100,49
+SYNTHETIC,Mare Tranquillitatis,55,12.7,0.29,no,no,100,61
+SYNTHETIC,Mare Tranquillitatis,56,2.6,0.13,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,57,18.5,0.36,yes,no,0,0
+SYNTHETIC,Mare Tranquillitatis,58,17.7,0.00,no,no,100,8
+SYNTHETIC,Mare Tranquillitatis,59,7.7,0.24,no,no,100,96
+SYNTHETIC,Mare Tranquillitatis,60,6.9,0.28,no,no,100,98
+SYNTHETIC,Mare Tranquillitatis,61,6.2,0.32,no,no,100,98
+SYNTHETIC,Mare Tranquillitatis,62,5.5,0.36,no,no,100,99
+SYNTHETIC,Mare Tranquillitatis,63,16.3,0.20,no,no,100,17
+SYNTHETIC,Mare Tranquillitatis,64,11.3,0.03,no,no,100,74
+SYNTHETIC,Mare Tranquillitatis,65,10.5,0.07,no,no,100,80
+SYNTHETIC,Mare Tranquillitatis,66,21.3,0.31,no,no,100,0
+SYNTHETIC,Mare Tranquillitatis,67,20.6,0.35,no,no,100,1
+SYNTHETIC,Mare Tranquillitatis,68,19.9,0.39,no,no,100,1
+SYNTHETIC,Mare Tranquillitatis,69,9.8,0.23,no,no,100,87
+SYNTHETIC,Mare Tranquillitatis,70,9.1,0.27,yes,no,0,0
+SYNTHETIC,Mare Tranquillitatis,71,4.1,0.10,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,72,14.9,0.34,no,no,100,32
+SYNTHETIC,Mare Tranquillitatis,73,14.1,0.38,no,no,100,41
+SYNTHETIC,Mare Tranquillitatis,74,13.4,0.02,no,no,100,50
+SYNTHETIC,Mare Tranquillitatis,75,3.3,0.26,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,76,2.6,0.30,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,77,2.0,0.34,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,78,8.4,0.37,no,no,100,92
+SYNTHETIC,Mare Tranquillitatis,79,7.7,0.01,no,no,100,96
+SYNTHETIC,Mare Tranquillitatis,80,6.9,0.05,yes,no,0,0
+SYNTHETIC,Mare Tranquillitatis,81,6.2,0.09,no,no,100,99
+SYNTHETIC,Mare Tranquillitatis,82,17.0,0.33,no,no,100,11
+SYNTHETIC,Mare Tranquillitatis,83,16.3,0.37,no,no,100,18
+SYNTHETIC,Mare Tranquillitatis,84,15.6,0.01,no,no,100,24
+SYNTHETIC,Mare Tranquillitatis,85,22.1,0.04,no,no,100,0
+SYNTHETIC,Mare Tranquillitatis,86,21.3,0.08,no,no,100,0
+SYNTHETIC,Mare Tranquillitatis,87,20.6,0.12,no,no,100,1
+SYNTHETIC,Mare Tranquillitatis,88,10.5,0.36,no,no,100,82
+SYNTHETIC,Mare Tranquillitatis,89,9.8,0.00,no,no,100,88
+SYNTHETIC,Mare Tranquillitatis,90,9.1,0.04,no,yes,0,0
+SYNTHETIC,Mare Tranquillitatis,91,8.4,0.08,no,no,100,93
+SYNTHETIC,Mare Tranquillitatis,92,14.9,0.11,no,no,100,33
+SYNTHETIC,Mare Tranquillitatis,93,14.1,0.15,no,no,100,38
+SYNTHETIC,Mare Tranquillitatis,94,4.1,0.39,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,95,3.3,0.03,no,no,100,100
+SYNTHETIC,Mare Tranquillitatis,96,2.6,0.07,no,no,100,100
+SYNTHETIC,Oceanus Procellarum,1,22.1,0.25,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,2,21.3,0.29,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,3,20.6,0.33,no,no,100,1
+SYNTHETIC,Oceanus Procellarum,4,10.5,0.17,no,no,100,81
+SYNTHETIC,Oceanus Procellarum,5,9.8,0.21,no,no,100,86
+SYNTHETIC,Oceanus Procellarum,6,9.1,0.25,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,7,8.4,0.29,no,no,100,93
+SYNTHETIC,Oceanus Procellarum,8,14.9,0.32,no,no,100,33
+SYNTHETIC,Oceanus Procellarum,9,14.1,0.36,no,no,100,41
+SYNTHETIC,Oceanus Procellarum,10,13.4,0.40,no,no,100,53
+SYNTHETIC,Oceanus Procellarum,11,24.2,0.24,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,12,23.5,0.28,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,13,22.8,0.32,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,14,12.7,0.16,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,15,7.7,0.39,no,no,100,96
+SYNTHETIC,Oceanus Procellarum,16,6.9,0.43,no,no,100,98
+SYNTHETIC,Oceanus Procellarum,17,17.7,0.27,no,no,100,7
+SYNTHETIC,Oceanus Procellarum,18,17.0,0.31,no,no,100,13
+SYNTHETIC,Oceanus Procellarum,19,16.3,0.35,no,no,100,17
+SYNTHETIC,Oceanus Procellarum,20,6.2,0.19,no,no,100,99
+SYNTHETIC,Oceanus Procellarum,21,5.5,0.23,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,22,21.3,0.06,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,23,11.3,0.30,no,no,100,75
+SYNTHETIC,Oceanus Procellarum,24,10.5,0.34,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,25,9.8,0.38,no,no,100,87
+SYNTHETIC,Oceanus Procellarum,26,9.1,0.42,no,no,100,92
+SYNTHETIC,Oceanus Procellarum,27,19.9,0.26,no,no,100,2
+SYNTHETIC,Oceanus Procellarum,28,19.2,0.30,no,no,100,3
+SYNTHETIC,Oceanus Procellarum,29,14.1,0.13,no,no,100,37
+SYNTHETIC,Oceanus Procellarum,30,24.9,0.37,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,31,24.2,0.41,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,32,23.5,0.45,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,33,13.4,0.29,no,no,100,49
+SYNTHETIC,Oceanus Procellarum,34,12.7,0.33,no,no,100,59
+SYNTHETIC,Oceanus Procellarum,35,12.0,0.37,no,no,100,65
+SYNTHETIC,Oceanus Procellarum,36,18.5,0.40,no,no,100,4
+SYNTHETIC,Oceanus Procellarum,37,17.7,0.44,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,38,17.0,0.08,no,no,100,11
+SYNTHETIC,Oceanus Procellarum,39,6.9,0.32,no,no,100,97
+SYNTHETIC,Oceanus Procellarum,40,6.2,0.36,no,no,100,99
+SYNTHETIC,Oceanus Procellarum,41,5.5,0.40,no,no,100,99
+SYNTHETIC,Oceanus Procellarum,42,25.7,0.44,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,43,11.3,0.07,no,no,100,74
+SYNTHETIC,Oceanus Procellarum,44,10.5,0.11,no,no,100,80
+SYNTHETIC,Oceanus Procellarum,45,9.8,0.15,no,no,100,88
+SYNTHETIC,Oceanus Procellarum,46,20.6,0.39,no,no,100,1
+SYNTHETIC,Oceanus Procellarum,47,19.9,0.43,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,48,19.2,0.07,no,no,100,3
+SYNTHETIC,Oceanus Procellarum,49,9.1,0.31,no,no,100,90
+SYNTHETIC,Oceanus Procellarum,50,24.9,0.14,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,51,24.2,0.18,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,52,14.1,0.42,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,53,13.4,0.06,no,no,100,51
+SYNTHETIC,Oceanus Procellarum,54,12.7,0.10,no,no,100,59
+SYNTHETIC,Oceanus Procellarum,55,12.0,0.14,no,no,100,69
+SYNTHETIC,Oceanus Procellarum,56,22.8,0.38,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,57,17.7,0.21,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,58,7.7,0.45,no,no,100,96
+SYNTHETIC,Oceanus Procellarum,59,6.9,0.09,no,no,100,97
+SYNTHETIC,Oceanus Procellarum,60,6.2,0.13,no,no,100,99
+SYNTHETIC,Oceanus Procellarum,61,5.5,0.17,no,no,100,99
+SYNTHETIC,Oceanus Procellarum,62,16.3,0.41,no,no,100,17
+SYNTHETIC,Oceanus Procellarum,63,15.6,0.45,no,no,100,24
+SYNTHETIC,Oceanus Procellarum,64,10.5,0.28,no,no,100,80
+SYNTHETIC,Oceanus Procellarum,65,21.3,0.12,no,no,100,1
+SYNTHETIC,Oceanus Procellarum,66,20.6,0.16,no,no,100,1
+SYNTHETIC,Oceanus Procellarum,67,19.9,0.20,no,no,100,2
+SYNTHETIC,Oceanus Procellarum,68,9.8,0.44,no,no,100,86
+SYNTHETIC,Oceanus Procellarum,69,9.1,0.08,no,no,100,91
+SYNTHETIC,Oceanus Procellarum,70,8.4,0.12,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,71,14.9,0.15,no,no,100,32
+SYNTHETIC,Oceanus Procellarum,72,14.1,0.19,no,no,100,41
+SYNTHETIC,Oceanus Procellarum,73,13.4,0.23,no,no,100,50
+SYNTHETIC,Oceanus Procellarum,74,12.7,0.27,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,75,23.5,0.11,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,76,22.8,0.15,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,77,22.1,0.19,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,78,7.7,0.22,no,no,100,95
+SYNTHETIC,Oceanus Procellarum,79,6.9,0.26,no,no,100,98
+SYNTHETIC,Oceanus Procellarum,80,6.2,0.30,yes,no,0,0
+SYNTHETIC,Oceanus Procellarum,81,17.0,0.14,no,no,100,13
+SYNTHETIC,Oceanus Procellarum,82,16.3,0.18,no,no,100,16
+SYNTHETIC,Oceanus Procellarum,83,15.6,0.22,no,no,100,26
+SYNTHETIC,Oceanus Procellarum,84,5.5,0.06,no,no,100,99
+SYNTHETIC,Oceanus Procellarum,85,21.3,0.29,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,86,20.6,0.33,no,no,100,1
+SYNTHETIC,Oceanus Procellarum,87,10.5,0.17,no,no,100,81
+SYNTHETIC,Oceanus Procellarum,88,9.8,0.21,no,no,100,87
+SYNTHETIC,Oceanus Procellarum,89,9.1,0.25,no,yes,0,0
+SYNTHETIC,Oceanus Procellarum,90,8.4,0.29,no,no,100,94
+SYNTHETIC,Oceanus Procellarum,91,19.2,0.13,no,no,100,3
+SYNTHETIC,Oceanus Procellarum,92,14.1,0.36,no,no,100,40
+SYNTHETIC,Oceanus Procellarum,93,13.4,0.40,no,no,100,46
+SYNTHETIC,Oceanus Procellarum,94,24.2,0.24,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,95,23.5,0.28,no,no,100,0
+SYNTHETIC,Oceanus Procellarum,96,22.8,0.32,no,no,100,0
+SYNTHETIC,Lunar South Pole,1,22.5,0.56,yes,no,0,0
+SYNTHETIC,Lunar South Pole,2,21.8,0.20,no,no,100,0
+SYNTHETIC,Lunar South Pole,3,11.7,0.44,no,no,100,71
+SYNTHETIC,Lunar South Pole,4,11.0,0.48,no,no,100,76
+SYNTHETIC,Lunar South Pole,5,10.3,0.52,no,yes,0,0
+SYNTHETIC,Lunar South Pole,6,30.5,0.56,no,no,100,0
+SYNTHETIC,Lunar South Pole,7,20.4,0.40,no,no,100,1
+SYNTHETIC,Lunar South Pole,8,15.3,0.23,no,no,100,27
+SYNTHETIC,Lunar South Pole,9,14.6,0.27,no,no,100,35
+SYNTHETIC,Lunar South Pole,10,25.4,0.51,no,no,100,0
+SYNTHETIC,Lunar South Pole,11,24.7,0.55,no,no,100,0
+SYNTHETIC,Lunar South Pole,12,24.0,0.19,no,no,100,0
+SYNTHETIC,Lunar South Pole,13,13.9,0.43,no,no,100,42
+SYNTHETIC,Lunar South Pole,14,13.2,0.47,yes,no,0,0
+SYNTHETIC,Lunar South Pole,15,29.0,0.30,no,no,100,0
+SYNTHETIC,Lunar South Pole,16,18.9,0.54,no,no,100,3
+SYNTHETIC,Lunar South Pole,17,18.2,0.18,no,no,100,5
+SYNTHETIC,Lunar South Pole,18,17.5,0.22,no,no,100,9
+SYNTHETIC,Lunar South Pole,19,16.8,0.26,no,no,100,14
+SYNTHETIC,Lunar South Pole,20,27.6,0.50,no,yes,0,0
+SYNTHETIC,Lunar South Pole,21,26.9,0.54,no,no,100,0
+SYNTHETIC,Lunar South Pole,22,12.5,0.57,no,no,100,60
+SYNTHETIC,Lunar South Pole,23,11.7,0.21,no,no,100,70
+SYNTHETIC,Lunar South Pole,24,11.0,0.25,yes,no,0,0
+SYNTHETIC,Lunar South Pole,25,10.3,0.29,no,no,100,84
+SYNTHETIC,Lunar South Pole,26,21.1,0.53,no,no,100,1
+SYNTHETIC,Lunar South Pole,27,20.4,0.57,no,no,100,2
+SYNTHETIC,Lunar South Pole,28,19.7,0.21,no,no,100,2
+SYNTHETIC,Lunar South Pole,29,26.1,0.24,no,no,100,0
+SYNTHETIC,Lunar South Pole,30,25.4,0.28,no,no,100,0
+SYNTHETIC,Lunar South Pole,31,24.7,0.32,no,no,100,0
+SYNTHETIC,Lunar South Pole,32,14.6,0.56,no,no,100,37
+SYNTHETIC,Lunar South Pole,33,13.9,0.20,no,no,100,44
+SYNTHETIC,Lunar South Pole,34,13.2,0.24,no,no,100,53
+SYNTHETIC,Lunar South Pole,35,12.5,0.28,no,no,100,59
+SYNTHETIC,Lunar South Pole,36,18.9,0.31,no,yes,0,0
+SYNTHETIC,Lunar South Pole,37,18.2,0.35,no,no,100,6
+SYNTHETIC,Lunar South Pole,38,17.5,0.39,no,no,100,8
+SYNTHETIC,Lunar South Pole,39,28.3,0.23,no,no,100,0
+SYNTHETIC,Lunar South Pole,40,27.6,0.27,no,no,100,0
+SYNTHETIC,Lunar South Pole,41,26.9,0.31,no,no,100,0
+SYNTHETIC,Lunar South Pole,42,16.8,0.55,no,no,100,14
+SYNTHETIC,Lunar South Pole,43,11.7,0.38,no,no,100,70
+SYNTHETIC,Lunar South Pole,44,11.0,0.42,no,no,100,76
+SYNTHETIC,Lunar South Pole,45,21.8,0.26,no,no,100,0
+SYNTHETIC,Lunar South Pole,46,21.1,0.30,no,no,100,0
+SYNTHETIC,Lunar South Pole,47,20.4,0.34,yes,no,0,0
+SYNTHETIC,Lunar South Pole,48,10.3,0.18,no,no,100,83
+SYNTHETIC,Lunar South Pole,49,30.5,0.22,no,no,100,0
+SYNTHETIC,Lunar South Pole,50,25.4,0.45,no,no,100,0
+SYNTHETIC,Lunar South Pole,51,15.3,0.29,yes,yes,0,0
+SYNTHETIC,Lunar South Pole,52,14.6,0.33,no,no,100,35
+SYNTHETIC,Lunar South Pole,53,13.9,0.37,no,no,100,45
+SYNTHETIC,Lunar South Pole,54,13.2,0.41,no,no,100,52
+SYNTHETIC,Lunar South Pole,55,24.0,0.25,no,no,100,0
+SYNTHETIC,Lunar South Pole,56,23.3,0.29,no,no,100,0
+SYNTHETIC,Lunar South Pole,57,18.2,0.52,yes,no,0,0
+SYNTHETIC,Lunar South Pole,58,29.0,0.36,no,no,100,0
+SYNTHETIC,Lunar South Pole,59,28.3,0.40,no,no,100,0
+SYNTHETIC,Lunar South Pole,60,27.6,0.44,no,no,100,0
+SYNTHETIC,Lunar South Pole,61,17.5,0.28,no,no,100,10
+SYNTHETIC,Lunar South Pole,62,16.8,0.32,no,no,100,14
+SYNTHETIC,Lunar South Pole,63,16.1,0.36,no,no,100,20
+SYNTHETIC,Lunar South Pole,64,22.5,0.39,no,no,100,0
+SYNTHETIC,Lunar South Pole,65,21.8,0.43,no,no,100,1
+SYNTHETIC,Lunar South Pole,66,21.1,0.47,no,no,100,0
+SYNTHETIC,Lunar South Pole,67,11.0,0.31,no,no,100,77
+SYNTHETIC,Lunar South Pole,68,10.3,0.35,no,no,100,82
+SYNTHETIC,Lunar South Pole,69,30.5,0.39,no,no,100,0
+SYNTHETIC,Lunar South Pole,70,29.7,0.43,yes,no,0,0
+SYNTHETIC,Lunar South Pole,71,15.3,0.46,no,no,100,26
+SYNTHETIC,Lunar South Pole,72,14.6,0.50,no,no,100,35
+SYNTHETIC,Lunar South Pole,73,13.9,0.54,no,yes,0,0
+SYNTHETIC,Lunar South Pole,74,24.7,0.38,yes,no,0,0
+SYNTHETIC,Lunar South Pole,75,24.0,0.42,no,no,100,0
+SYNTHETIC,Lunar South Pole,76,23.3,0.46,no,no,100,0
+SYNTHETIC,Lunar South Pole,77,13.2,0.30,no,no,100,55
+SYNTHETIC,Lunar South Pole,78,29.0,0.53,no,no,100,0
+SYNTHETIC,Lunar South Pole,79,28.3,0.57,no,no,100,0
+SYNTHETIC,Lunar South Pole,80,18.2,0.41,no,no,100,6
+SYNTHETIC,Lunar South Pole,81,17.5,0.45,no,no,100,10
+SYNTHETIC,Lunar South Pole,82,16.8,0.49,no,no,100,13
+SYNTHETIC,Lunar South Pole,83,16.1,0.53,no,no,100,21
+SYNTHETIC,Lunar South Pole,84,26.9,0.37,no,no,100,0
+SYNTHETIC,Lunar South Pole,85,21.8,0.20,no,no,100,0
+SYNTHETIC,Lunar South Pole,86,11.7,0.44,no,no,100,69
+SYNTHETIC,Lunar South Pole,87,11.0,0.48,no,no,100,76
+SYNTHETIC,Lunar South Pole,88,10.3,0.52,no,yes,0,0
+SYNTHETIC,Lunar South Pole,89,30.5,0.56,no,no,100,0
+SYNTHETIC,Lunar South Pole,90,20.4,0.40,no,no,100,1
+SYNTHETIC,Lunar South Pole,91,19.7,0.44,no,no,100,2
+SYNTHETIC,Lunar South Pole,92,14.6,0.27,no,no,100,35
+SYNTHETIC,Lunar South Pole,93,25.4,0.51,no,no,100,0
+SYNTHETIC,Lunar South Pole,94,24.7,0.55,no,no,100,0
+SYNTHETIC,Lunar South Pole,95,24.0,0.19,no,no,100,0
+SYNTHETIC,Lunar South Pole,96,13.9,0.43,no,no,100,45
+SYNTHETIC,Mare Imbrium,1,14.3,0.26,yes,no,0,0
+SYNTHETIC,Mare Imbrium,2,13.6,0.30,no,no,100,45
+SYNTHETIC,Mare Imbrium,3,24.4,0.14,no,no,100,0
+SYNTHETIC,Mare Imbrium,4,23.7,0.18,no,yes,0,0
+SYNTHETIC,Mare Imbrium,5,23.0,0.22,no,no,100,0
+SYNTHETIC,Mare Imbrium,6,12.9,0.46,no,no,100,53
+SYNTHETIC,Mare Imbrium,7,12.2,0.10,no,no,100,65
+SYNTHETIC,Mare Imbrium,8,7.1,0.33,no,no,100,97
+SYNTHETIC,Mare Imbrium,9,17.9,0.17,no,no,100,9
+SYNTHETIC,Mare Imbrium,10,17.2,0.21,no,no,100,10
+SYNTHETIC,Mare Imbrium,11,16.5,0.25,no,no,100,15
+SYNTHETIC,Mare Imbrium,12,6.4,0.09,no,no,100,99
+SYNTHETIC,Mare Imbrium,13,26.6,0.13,no,no,100,0
+SYNTHETIC,Mare Imbrium,14,25.8,0.17,yes,no,0,0
+SYNTHETIC,Mare Imbrium,15,11.4,0.20,no,no,100,71
+SYNTHETIC,Mare Imbrium,16,10.7,0.24,no,no,100,80
+SYNTHETIC,Mare Imbrium,17,10.0,0.28,no,no,100,86
+SYNTHETIC,Mare Imbrium,18,9.3,0.32,no,no,100,91
+SYNTHETIC,Mare Imbrium,19,20.1,0.16,no,yes,0,0
+SYNTHETIC,Mare Imbrium,20,19.4,0.20,no,no,100,3
+SYNTHETIC,Mare Imbrium,21,18.6,0.24,no,no,100,4
+SYNTHETIC,Mare Imbrium,22,25.1,0.27,no,no,100,0
+SYNTHETIC,Mare Imbrium,23,24.4,0.31,no,no,100,0
+SYNTHETIC,Mare Imbrium,24,23.7,0.35,yes,no,0,0
+SYNTHETIC,Mare Imbrium,25,13.6,0.19,no,no,100,46
+SYNTHETIC,Mare Imbrium,26,12.9,0.23,no,no,100,56
+SYNTHETIC,Mare Imbrium,27,12.2,0.27,no,no,100,64
+SYNTHETIC,Mare Imbrium,28,11.4,0.31,no,no,100,72
+SYNTHETIC,Mare Imbrium,29,17.9,0.34,no,no,100,6
+SYNTHETIC,Mare Imbrium,30,17.2,0.38,no,no,100,11
+SYNTHETIC,Mare Imbrium,31,7.1,0.22,no,no,100,97
+SYNTHETIC,Mare Imbrium,32,6.4,0.26,no,no,100,98
+SYNTHETIC,Mare Imbrium,33,26.6,0.30,no,no,100,0
+SYNTHETIC,Mare Imbrium,34,25.8,0.34,no,no,100,0
+SYNTHETIC,Mare Imbrium,35,15.8,0.18,no,no,100,21
+SYNTHETIC,Mare Imbrium,36,10.7,0.41,no,no,100,80
+SYNTHETIC,Mare Imbrium,37,10.0,0.45,no,no,100,83
+SYNTHETIC,Mare Imbrium,38,20.8,0.29,no,no,100,1
+SYNTHETIC,Mare Imbrium,39,20.1,0.33,no,no,100,1
+SYNTHETIC,Mare Imbrium,40,19.4,0.37,no,no,100,3
+SYNTHETIC,Mare Imbrium,41,9.3,0.21,yes,no,0,0
+SYNTHETIC,Mare Imbrium,42,8.6,0.25,no,no,100,93
+SYNTHETIC,Mare Imbrium,43,24.4,0.48,no,no,100,0
+SYNTHETIC,Mare Imbrium,44,14.3,0.32,no,no,100,36
+SYNTHETIC,Mare Imbrium,45,13.6,0.36,no,no,100,50
+SYNTHETIC,Mare Imbrium,46,12.9,0.40,no,no,100,56
+SYNTHETIC,Mare Imbrium,47,12.2,0.44,yes,no,0,0
+SYNTHETIC,Mare Imbrium,48,23.0,0.28,no,no,100,0
+SYNTHETIC,Mare Imbrium,49,22.2,0.32,no,no,100,0
+SYNTHETIC,Mare Imbrium,50,7.8,0.35,no,yes,0,0
+SYNTHETIC,Mare Imbrium,51,7.1,0.39,yes,no,0,0
+SYNTHETIC,Mare Imbrium,52,6.4,0.43,no,no,100,98
+SYNTHETIC,Mare Imbrium,53,26.6,0.47,no,no,100,0
+SYNTHETIC,Mare Imbrium,54,16.5,0.31,no,no,100,17
+SYNTHETIC,Mare Imbrium,55,15.8,0.35,no,no,100,22
+SYNTHETIC,Mare Imbrium,56,15.0,0.39,no,yes,0,0
+SYNTHETIC,Mare Imbrium,57,21.5,0.42,no,no,100,1
+SYNTHETIC,Mare Imbrium,58,20.8,0.46,no,no,100,1
+SYNTHETIC,Mare Imbrium,59,20.1,0.10,no,no,100,1
+SYNTHETIC,Mare Imbrium,60,10.0,0.34,no,no,100,86
+SYNTHETIC,Mare Imbrium,61,9.3,0.38,no,no,100,89
+SYNTHETIC,Mare Imbrium,62,8.6,0.42,no,no,100,92
+SYNTHETIC,Mare Imbrium,63,7.8,0.46,no,no,100,96
+SYNTHETIC,Mare Imbrium,64,14.3,0.09,no,no,100,38
+SYNTHETIC,Mare Imbrium,65,13.6,0.13,no,no,100,46
+SYNTHETIC,Mare Imbrium,66,12.9,0.17,no,no,100,58
+SYNTHETIC,Mare Imbrium,67,23.7,0.41,no,no,100,0
+SYNTHETIC,Mare Imbrium,68,23.0,0.45,no,no,100,0
+SYNTHETIC,Mare Imbrium,69,22.2,0.09,no,no,100,0
+SYNTHETIC,Mare Imbrium,70,12.2,0.33,no,no,100,64
+SYNTHETIC,Mare Imbrium,71,7.1,0.16,no,no,100,98
+SYNTHETIC,Mare Imbrium,72,6.4,0.20,no,yes,0,0
+SYNTHETIC,Mare Imbrium,73,17.2,0.44,no,no,100,12
+SYNTHETIC,Mare Imbrium,74,16.5,0.48,yes,no,0,0
+SYNTHETIC,Mare Imbrium,75,15.8,0.12,no,no,100,23
+SYNTHETIC,Mare Imbrium,76,15.0,0.16,no,no,100,30
+SYNTHETIC,Mare Imbrium,77,25.8,0.40,no,no,100,0
+SYNTHETIC,Mare Imbrium,78,20.8,0.23,no,no,100,1
+SYNTHETIC,Mare Imbrium,79,10.7,0.47,no,no,100,82
+SYNTHETIC,Mare Imbrium,80,10.0,0.11,no,no,100,86
+SYNTHETIC,Mare Imbrium,81,9.3,0.15,no,no,100,90
+SYNTHETIC,Mare Imbrium,82,8.6,0.19,no,no,100,94
+SYNTHETIC,Mare Imbrium,83,19.4,0.43,no,no,100,3
+SYNTHETIC,Mare Imbrium,84,18.6,0.47,no,no,100,5
+SYNTHETIC,Mare Imbrium,85,13.6,0.30,no,no,100,47
+SYNTHETIC,Mare Imbrium,86,24.4,0.14,no,no,100,0
+SYNTHETIC,Mare Imbrium,87,23.7,0.18,no,yes,0,0
+SYNTHETIC,Mare Imbrium,88,23.0,0.22,no,no,100,0
+SYNTHETIC,Mare Imbrium,89,12.9,0.46,no,no,100,56
+SYNTHETIC,Mare Imbrium,90,12.2,0.10,no,no,100,63
+SYNTHETIC,Mare Imbrium,91,11.4,0.14,no,no,100,74
+SYNTHETIC,Mare Imbrium,92,17.9,0.17,no,no,100,8
+SYNTHETIC,Mare Imbrium,93,17.2,0.21,no,no,100,12
+SYNTHETIC,Mare Imbrium,94,16.5,0.25,no,no,100,18
+SYNTHETIC,Mare Imbrium,95,6.4,0.09,no,no,100,99
+SYNTHETIC,Mare Imbrium,96,26.6,0.13,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,1,12.2,0.50,yes,no,0,0
+SYNTHETIC,Shiv Shakti Point,2,23.0,0.34,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,3,22.3,0.38,no,yes,0,0
+SYNTHETIC,Shiv Shakti Point,4,21.6,0.42,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,5,11.5,0.26,no,no,100,72
+SYNTHETIC,Shiv Shakti Point,6,10.8,0.30,no,no,100,77
+SYNTHETIC,Shiv Shakti Point,7,10.0,0.34,no,no,100,86
+SYNTHETIC,Shiv Shakti Point,8,16.5,0.37,no,no,100,16
+SYNTHETIC,Shiv Shakti Point,9,15.8,0.41,no,no,100,22
+SYNTHETIC,Shiv Shakti Point,10,15.1,0.45,no,no,100,29
+SYNTHETIC,Shiv Shakti Point,11,14.4,0.49,no,no,100,37
+SYNTHETIC,Shiv Shakti Point,12,25.2,0.33,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,13,24.4,0.37,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,14,23.7,0.41,yes,no,0,0
+SYNTHETIC,Shiv Shakti Point,15,9.3,0.44,no,no,100,90
+SYNTHETIC,Shiv Shakti Point,16,8.6,0.48,no,no,100,93
+SYNTHETIC,Shiv Shakti Point,17,28.8,0.52,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,18,18.7,0.36,yes,yes,0,0
+SYNTHETIC,Shiv Shakti Point,19,18.0,0.40,no,no,100,7
+SYNTHETIC,Shiv Shakti Point,20,17.2,0.44,no,no,100,12
+SYNTHETIC,Shiv Shakti Point,21,16.5,0.48,no,no,100,16
+SYNTHETIC,Shiv Shakti Point,22,23.0,0.51,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,23,22.3,0.15,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,24,12.2,0.39,no,no,100,64
+SYNTHETIC,Shiv Shakti Point,25,11.5,0.43,no,no,100,71
+SYNTHETIC,Shiv Shakti Point,26,10.8,0.47,no,no,100,80
+SYNTHETIC,Shiv Shakti Point,27,10.0,0.51,no,no,100,84
+SYNTHETIC,Shiv Shakti Point,28,20.8,0.35,no,no,100,1
+SYNTHETIC,Shiv Shakti Point,29,15.8,0.18,no,no,100,20
+SYNTHETIC,Shiv Shakti Point,30,15.1,0.22,no,no,100,28
+SYNTHETIC,Shiv Shakti Point,31,25.9,0.46,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,32,25.2,0.50,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,33,24.4,0.14,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,34,14.4,0.38,no,no,100,40
+SYNTHETIC,Shiv Shakti Point,35,13.6,0.42,no,no,100,44
+SYNTHETIC,Shiv Shakti Point,36,8.6,0.25,no,no,100,93
+SYNTHETIC,Shiv Shakti Point,37,19.4,0.49,no,no,100,3
+SYNTHETIC,Shiv Shakti Point,38,18.7,0.53,no,no,100,4
+SYNTHETIC,Shiv Shakti Point,39,18.0,0.17,no,no,100,8
+SYNTHETIC,Shiv Shakti Point,40,17.2,0.21,no,yes,0,0
+SYNTHETIC,Shiv Shakti Point,41,28.0,0.45,yes,no,0,0
+SYNTHETIC,Shiv Shakti Point,42,27.3,0.49,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,43,12.9,0.52,no,no,100,54
+SYNTHETIC,Shiv Shakti Point,44,12.2,0.16,no,no,100,63
+SYNTHETIC,Shiv Shakti Point,45,11.5,0.20,no,no,100,73
+SYNTHETIC,Shiv Shakti Point,46,10.8,0.24,no,no,100,79
+SYNTHETIC,Shiv Shakti Point,47,21.6,0.48,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,48,20.8,0.52,no,no,100,1
+SYNTHETIC,Shiv Shakti Point,49,20.1,0.16,no,no,100,1
+SYNTHETIC,Shiv Shakti Point,50,26.6,0.19,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,51,25.9,0.23,yes,no,0,0
+SYNTHETIC,Shiv Shakti Point,52,25.2,0.27,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,53,15.1,0.51,no,no,100,32
+SYNTHETIC,Shiv Shakti Point,54,14.4,0.15,no,no,100,35
+SYNTHETIC,Shiv Shakti Point,55,13.6,0.19,no,yes,0,0
+SYNTHETIC,Shiv Shakti Point,56,12.9,0.23,no,no,100,57
+SYNTHETIC,Shiv Shakti Point,57,19.4,0.26,no,no,100,3
+SYNTHETIC,Shiv Shakti Point,58,18.7,0.30,no,no,100,4
+SYNTHETIC,Shiv Shakti Point,59,8.6,0.14,no,no,100,93
+SYNTHETIC,Shiv Shakti Point,60,28.8,0.18,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,61,28.0,0.22,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,62,27.3,0.26,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,63,17.2,0.50,no,no,100,11
+SYNTHETIC,Shiv Shakti Point,64,12.2,0.33,no,no,100,62
+SYNTHETIC,Shiv Shakti Point,65,11.5,0.37,no,no,100,70
+SYNTHETIC,Shiv Shakti Point,66,22.3,0.21,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,67,21.6,0.25,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,68,20.8,0.29,no,no,100,1
+SYNTHETIC,Shiv Shakti Point,69,10.8,0.53,no,no,100,79
+SYNTHETIC,Shiv Shakti Point,70,10.0,0.17,no,yes,0,0
+SYNTHETIC,Shiv Shakti Point,71,25.9,0.40,no,yes,0,0
+SYNTHETIC,Shiv Shakti Point,72,15.8,0.24,no,no,100,23
+SYNTHETIC,Shiv Shakti Point,73,15.1,0.28,no,no,100,31
+SYNTHETIC,Shiv Shakti Point,74,14.4,0.32,yes,no,0,0
+SYNTHETIC,Shiv Shakti Point,75,13.6,0.36,no,no,100,47
+SYNTHETIC,Shiv Shakti Point,76,24.4,0.20,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,77,23.7,0.24,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,78,9.3,0.27,yes,no,0,0
+SYNTHETIC,Shiv Shakti Point,79,8.6,0.31,no,no,100,94
+SYNTHETIC,Shiv Shakti Point,80,28.8,0.35,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,81,28.0,0.39,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,82,18.0,0.23,no,no,100,7
+SYNTHETIC,Shiv Shakti Point,83,17.2,0.27,no,no,100,11
+SYNTHETIC,Shiv Shakti Point,84,16.5,0.31,no,no,100,15
+SYNTHETIC,Shiv Shakti Point,85,23.0,0.34,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,86,22.3,0.38,no,yes,0,0
+SYNTHETIC,Shiv Shakti Point,87,21.6,0.42,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,88,11.5,0.26,no,no,100,73
+SYNTHETIC,Shiv Shakti Point,89,10.8,0.30,no,no,100,80
+SYNTHETIC,Shiv Shakti Point,90,10.0,0.34,no,no,100,86
+SYNTHETIC,Shiv Shakti Point,91,9.3,0.38,no,no,100,90
+SYNTHETIC,Shiv Shakti Point,92,15.8,0.41,no,no,100,22
+SYNTHETIC,Shiv Shakti Point,93,15.1,0.45,no,no,100,29
+SYNTHETIC,Shiv Shakti Point,94,14.4,0.49,no,no,100,40
+SYNTHETIC,Shiv Shakti Point,95,25.2,0.33,no,no,100,0
+SYNTHETIC,Shiv Shakti Point,96,24.4,0.37,no,no,100,0
